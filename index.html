@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are You Uni-Ready? STEM English Check | ACALISTEM, University of Moratuwa</title>
+<meta name="claude:search" content="A free online readiness check of STEM academic English for students entering English-medium university study. Students answer timed sections on vocabulary, grammar, reading, listening, graphs and academic writing, then see a score out of 100, a band and a skill profile. Clean maroon-and-white quiz layout, similar to an aptitude or placement test.">
+<style>
+  :root{
+    --maroon:#7a1f2b; --maroon-dark:#5c1520; --maroon-soft:#f6e9eb;
+    --ink:#1f2328; --muted:#5b6470; --line:#e3e6ea; --bg:#f7f7f8; --card:#ffffff;
+    --green:#1f7a4d; --green-soft:#e6f4ec; --amber:#a35d00; --amber-soft:#fff3e0;
+    --blue:#1f5fa8; --blue-soft:#e8f0fb; --red:#b3261e; --red-soft:#fdecea;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+  header.top{background:var(--maroon);color:#fff;padding:14px 18px}
+  header.top .brand{font-weight:700;letter-spacing:.2px}
+  header.top .sub{font-size:13px;opacity:.85}
+  .wrap{max-width:760px;margin:0 auto}
+  main{padding:18px 14px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 18px;margin:0 0 16px}
+  h1{font-size:26px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:20px;margin:0 0 6px}
+  h3{font-size:17px;margin:18px 0 8px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+  .btn{display:inline-block;border:0;border-radius:10px;background:var(--maroon);color:#fff;font-weight:600;font-size:16px;padding:12px 20px;cursor:pointer;text-decoration:none;text-align:center}
+  .btn:hover{background:var(--maroon-dark)}
+  .btn.secondary{background:#fff;color:var(--maroon);border:2px solid var(--maroon)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .fact{background:var(--maroon-soft);border-radius:10px;padding:10px 12px;font-size:14px}
+  .fact b{display:block;font-size:18px;color:var(--maroon)}
+  label.field{display:block;font-weight:600;margin:14px 0 6px}
+  select,input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9ced4;border-radius:8px;background:#fff}
+  textarea{min-height:190px;resize:vertical}
+  .opt-note{font-weight:400;color:var(--muted);font-size:14px}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px}
+  .consent input{margin-top:4px;width:18px;height:18px;flex:none}
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale label{border:1px solid #c9ced4;border-radius:8px;padding:8px 12px;cursor:pointer;background:#fff}
+  .scale input{margin-right:6px}
+  ol.plan{padding-left:22px;margin:0 0 12px}
+  ol.plan li{margin-bottom:3px}
+  .testbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px}
+  .testbar .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:4px 10px;border-radius:8px;background:var(--maroon-soft);color:var(--maroon)}
+  .timer.low{background:var(--red-soft);color:var(--red)}
+  .progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+  .progress > div{height:100%;background:var(--maroon);width:0}
+  .section-label{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--maroon);font-weight:700}
+  .q{border-top:1px solid var(--line);padding:16px 0 4px}
+  .q .stem{margin-bottom:10px}
+  .q .num{font-weight:700;color:var(--maroon);margin-right:6px}
+  .q .quote{background:#fbfaf7;border-left:3px solid #c9ced4;padding:8px 12px;margin:8px 0 10px;border-radius:4px}
+  .choices{display:grid;gap:8px}
+  .choice{display:flex;gap:10px;align-items:flex-start;border:1px solid #c9ced4;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+  .choice:hover{border-color:var(--maroon)}
+  .choice input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--maroon)}
+  .choice.selected{border-color:var(--maroon);background:var(--maroon-soft)}
+  .eline{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 8px;background:#fff;line-height:2.1}
+  .eline .ln{display:inline-block;min-width:26px;font-weight:700;color:var(--muted);font-size:14px}
+  .w{display:inline-block;border:0;background:transparent;font:inherit;color:inherit;padding:0 3px;margin:0 1px;border-radius:5px;cursor:pointer}
+  .w:hover{background:#eef0f2}
+  .w.picked{background:var(--maroon);color:#fff;text-decoration:line-through}
+  .passage{background:#fbfaf7;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:10px}
+  .passage h3{margin-top:0}
+  .passage p{margin-bottom:10px}
+  figure{margin:0 0 16px}
+  figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+  table.data{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  table.data th,table.data td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  table.data th{background:var(--maroon-soft)}
+  table.data td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .player{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--maroon-soft);border-radius:10px;padding:12px 14px;margin:10px 0 6px}
+  .wordcount{font-size:14px;color:var(--muted);margin-top:6px}
+  .score-hero{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .score-big{font-size:56px;font-weight:800;color:var(--maroon);line-height:1}
+  .score-big small{font-size:20px;color:var(--muted);font-weight:600}
+  .band-chip{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:16px}
+  .band-1{background:var(--amber-soft);color:var(--amber)}
+  .band-2{background:var(--blue-soft);color:var(--blue)}
+  .band-3{background:#efe7fb;color:#5b3a9e}
+  .band-4{background:var(--green-soft);color:var(--green)}
+  .bars{display:grid;gap:12px;margin-top:8px}
+  .bar-row .bar-label{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:4px}
+  .bar-track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px}
+  .tag{font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+  .tag.s{background:var(--green-soft);color:var(--green)}
+  .tag.d{background:var(--blue-soft);color:var(--blue)}
+  .tag.f{background:var(--amber-soft);color:var(--amber)}
+  .tag.n{background:#eef0f2;color:var(--muted)}
+  .reco{background:var(--maroon-soft);border-left:4px solid var(--maroon);border-radius:8px;padding:14px}
+  ul.steps{margin:6px 0 0;padding-left:20px}
+  ul.steps li{margin-bottom:6px}
+  .writing-box{white-space:pre-wrap;background:#fbfaf7;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+  .note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+  .hidden{display:none !important}
+  .warn{background:var(--amber-soft);color:#6b3d00;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+  footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 14px 30px}
+  @media (max-width:520px){ h1{font-size:22px} .score-big{font-size:46px} .card{padding:16px 14px} }
+  @media print{ header.top,.testbar,.btn-row,footer,.no-print{display:none !important} body{background:#fff} .card{border:0;padding:0} }
+.loading{display:flex;align-items:center;gap:12px;font-size:17px;padding:12px 0}
+.spinner{width:22px;height:22px;border:3px solid #e3e6ea;border-top-color:var(--maroon,#7a1f2b);border-radius:50%;animation:spin .9s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.no-copy .q, body.no-copy .passage, body.no-copy .eline, body.no-copy figure{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">ACALISTEM · Academic Literacy for STEM Studies</div>
+    <div class="sub">Department of Languages, Faculty of Engineering, University of Moratuwa</div>
+  </div>
+</header>
+
+<div class="testbar hidden" id="testbar">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <div class="section-label" id="tb-section">Section</div>
+        <div class="small muted" id="tb-count"></div>
+      </div>
+      <div class="timer" id="tb-timer" aria-live="polite">0:00</div>
+    </div>
+    <div class="progress"><div id="tb-progress"></div></div>
+  </div>
+</div>
+
+<main><div class="wrap" id="app"></div></main>
+
+<footer>This check is run by the Department of Languages, University of Moratuwa, which also runs the ACALISTEM course.</footer>
+
+<script>
+/* ============================================================
+   SETTINGS - edit these before publishing
+   ============================================================ */
+const CONFIG = {
+  RESULTS_ENDPOINT: "https://script.google.com/macros/s/AKfycbzG47NXDNGBwPwIKjna-dl25CizmBHVHqd5ZS2d1mCM73Vj0Go6K71gf6nxdtk9Kyw/exec",   // The secure Apps Script server that sends the questions and marks the answers.
+  LECTURE_AUDIO_URL: "",  // Optional: an MP3 recording of the mini-lecture. Empty = the browser reads it aloud.
+  WORKSHOP_URL: "https://forms.gle/YLLdE6qctwyp77Cn7",
+  APPLY_URL: "https://forms.gle/gwF1TJVCV7ZpccQs9",
+  COURSE_PAGE_URL: "https://uom.lk/lang/ACALISTEM",
+  WORKSHOP_TEXT: "Free workshop: Saturday 9 January 2027, 7.30–8.30 p.m. (online)",
+  COURSE_TEXT: "ACALISTEM Intake 3 starts Wednesday 27 January 2027 · Wednesdays and Saturdays, 7.30–9.00 p.m. on Zoom",
+  CONTACT_TEXT: "Questions? Call 011 264 0497 or the ACALISTEM hotlines listed on the course page.",
+  VERSION: "Form A, v3.0 (December 2026)"
+};
+
+/* ============================================================
+   BANDS (score out of 100) - to be confirmed by the lecturer panel
+   ============================================================ */
+const BANDS = [
+  { min:0,  max:39,  id:1, name:"Foundation Builder",
+    text:"You can follow simple English, but university STEM texts, lectures and writing tasks will feel demanding at first.",
+    reco:"ACALISTEM is designed for students at exactly this point. Join the free workshop on 9 January to see how the course works, then join the course. Over 20 weeks you will build core reading, listening, writing and speaking skills, academic vocabulary and grammar, step by step, with University of Moratuwa lecturers." },
+  { min:40, max:59,  id:2, name:"Developing",
+    text:"You understand much of a STEM text or lecture, but you miss some details, and academic grammar and writing conventions are still new to you.",
+    reco:"ACALISTEM will help you read and listen with more confidence, use academic grammar and vocabulary accurately, and describe graphs, processes and data in clear English before your first semester begins." },
+  { min:60, max:74,  id:3, name:"Nearly Ready",
+    text:"You handle STEM English reasonably well. A few skills, shown in your profile below, need more work.",
+    reco:"ACALISTEM's technical and scientific communication units (summarising, paraphrasing, IMRaD reports, citation and referencing) and its presentation work will turn 'nearly ready' into 'confident'." },
+  { min:75, max:100, id:4, name:"University-Ready",
+    text:"You are well prepared to read, listen and learn STEM subjects in English.",
+    reco:"You already have strong skills. ACALISTEM's advanced communication, academic writing, research and AI-enabled learning units will help you excel in your first year and lead group projects with confidence." }
+];
+
+/* ============================================================
+   SECTION OUTLINE (public). The questions and the answer key are
+   NOT in this page: each section's questions are sent by the
+   department's secure server when the student starts that section,
+   and all marking happens on the server.
+   ============================================================ */
+const SECTIONS = [
+  { key:"V", title:"Academic and technical vocabulary", short:"Vocabulary", minutes:5, type:"mcq",
+    intro:"Choose the meaning that best matches the word in bold, as it is used in the sentence.",
+    tip:"Use the science context to work out the meaning.",
+    next:"Learn ten words a week from the Academic Word List and your subject's technical vocabulary, and write one science sentence with each word." },
+  { key:"G", title:"Grammar for academic writing", short:"Academic grammar", minutes:4, type:"mcq",
+    intro:"Choose the option that is grammatically correct and appropriate for academic writing.",
+    tip:"Think about the formal grammar used in reports: passives, agreement, hedging and relative clauses.",
+    next:"Study the grammar of real lab reports: passive verbs in the Methods, cautious language ('may', 'suggest') in the Discussion, and long noun phrases." },
+  { key:"S", title:"Speed reading: find the extra word", short:"Reading speed", minutes:4, type:"edit",
+    intro:"Each line of this text has <b>one extra word</b> that should not be there. Tap or click the extra word in each line. Work quickly: this section measures reading speed.",
+    tip:"Read for meaning. The extra word makes the sentence wrong.",
+    next:"Read a short English science article every day and time yourself. Try to read a little faster each week while still understanding the main points." },
+  { key:"R", title:"Reading a STEM text", short:"Reading comprehension", minutes:9, type:"mcq",
+    intro:"Read the text, then answer the questions. You can scroll back to the text at any time.",
+    tip:"Find the part of the text each question refers to before you choose.",
+    next:"After reading a science paragraph, write its main idea in one sentence, then check how each detail supports it. Notice how writers show caution ('may', 'some studies suggest')." },
+  { key:"L", title:"Listening to a mini-lecture", short:"Lecture listening", minutes:6, type:"listen",
+    intro:"You will hear a short engineering lecture (about 90 seconds). You can play it <b>twice</b>. Read the questions first, then answer while or after you listen. Please use headphones or turn the volume up.",
+    tip:"Listen for signposts such as 'first', 'second', 'for example' and 'so'.",
+    next:"Watch short English science lectures with subtitles off, and note the speaker's main points and signpost words. Then check with the subtitles on." },
+  { key:"D", title:"Graphs, tables and process flows", short:"Graphs, data and processes", minutes:7, type:"mcq",
+    intro:"Study the graph, the table and the flow chart, then choose the answer that describes them accurately. The data are for practice only.",
+    tip:"Check labels, units and arrows carefully before you answer.",
+    next:"Practise describing graphs, tables and flow charts in English with phrases such as 'more than seven times', 'fell by one third', 'peaked in October' and 'is returned to'." },
+  { key:"W", title:"Academic writing conventions", short:"Academic writing conventions", minutes:5, type:"mcq",
+    intro:"These questions test how academic and scientific texts are written: paraphrasing, report structure, citation, cohesion and style.",
+    tip:"Think about what a university lecturer would expect in a report.",
+    next:"Practise paraphrasing short science passages in your own words, always with a citation, and learn what goes in each IMRaD section of a report." },
+  { key:"X", title:"Writing task (optional, not scored)", short:"Writing", minutes:8, type:"write", optional:true,
+    intro:"Look at Figure 1 again. In <b>80–120 words</b>, describe the main trends in rainfall at the two stations and compare them. This task is not included in your score, but it helps you see how well you can explain data in writing.",
+    tip:"Start with an overview, then give two or three key comparisons with numbers.",
+    next:"" }
+];
+
+const RAIN = {
+  months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  A:[120,80,110,230,180,140,130,120,150,300,290,200],
+  B:[90,40,60,90,40,10,15,20,30,140,230,200]
+};
+
+/* ============================================================
+   APP
+   ============================================================ */
+const app = document.getElementById("app");
+const state = { background:{}, consent:false, token:null, content:null, answers:{}, sectionTimes:{},
+  current:-1, timerId:null, remaining:0, sectionStart:0, listenAvailable:true, plays:0, writing:"", result:null, busy:false };
+
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function fmt(sec){ const m=Math.floor(sec/60), s=sec%60; return m+":"+String(s).padStart(2,"0"); }
+function scoredSections(){ return SECTIONS.filter(s=>!s.optional); }
+
+/* ---------- Server ---------- */
+async function api(payload, tries=4){
+  let last;
+  for(let i=0;i<tries;i++){
+    try{
+      const res = await fetch(CONFIG.RESULTS_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+      const j = await res.json();
+      if(j && j.ok) return j;
+      last = new Error((j&&j.error)||"server");
+      if(j && /bad_token|expired|out_of_order|not_finished|no_more/.test(j.error)) break;
+    }catch(e){ last = e; }
+    await new Promise(r=>setTimeout(r, 900*(i+1)));
+  }
+  throw last||new Error("network");
+}
+function waitCard(msg){
+  document.getElementById("testbar").classList.add("hidden");
+  app.innerHTML = `<div class="card"><div class="loading"><span class="spinner" aria-hidden="true"></span><span>${esc(msg)}</span></div></div>`;
+}
+function problemCard(err, retry){
+  document.getElementById("testbar").classList.add("hidden");
+  const fatal = /bad_token|expired/.test(String(err&&err.message));
+  app.innerHTML = `<div class="card"><h2>${fatal?"Your session has ended":"Connection problem"}</h2>
+    <p>${fatal?"This check session has expired or could not be continued. Please start the check again.":"We could not reach the server. Your answers are still safe on this page. Please check your internet connection and try again."}</p>
+    <div class="btn-row"><button class="btn" id="retry">${fatal?"Start again":"Try again"}</button></div></div>`;
+  document.getElementById("retry").onclick = fatal ? ()=>location.reload() : retry;
+  window.scrollTo(0,0);
+}
+
+/* ---------- Copy protection (light) ---------- */
+function guard(on){
+  document.body.classList.toggle("no-copy", on);
+}
+["copy","cut","contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{
+  if(document.body.classList.contains("no-copy") && !(e.target.closest && e.target.closest("textarea,input[type=text]"))) e.preventDefault();
+}));
+
+/* ---------- Welcome ---------- */
+function renderWelcome(){
+  document.getElementById("testbar").classList.add("hidden");
+  const mins = scoredSections().reduce((a,s)=>a+s.minutes,0);
+  app.innerHTML = `
+  <div class="card">
+    <h1>Are you Uni-Ready? Free STEM English Check</h1>
+    <p>Find out how ready you are to study science, technology, engineering or mathematics in English at university. This check is challenging on purpose: it uses the kind of English you will meet in your first year.</p>
+    <div class="facts">
+      <div class="fact"><b>About ${mins} min</b>Seven timed sections, plus an optional writing task</div>
+      <div class="fact"><b>Free</b>Your result appears straight away</div>
+      <div class="fact"><b>No pressure</b>It does not affect university admission</div>
+    </div>
+    <h3>What you will do</h3>
+    <ol class="plan small">
+      ${SECTIONS.map(s=>`<li>${esc(s.title)} (${s.minutes} min)</li>`).join("")}
+    </ol>
+    <p class="small muted">Each section has its own timer, and you can take a short break between sections. Section 5 has audio, so please use headphones or a speaker. You need an internet connection throughout. Do not use a dictionary or translator, so that your result shows your real level. Speaking skills are not tested here; they are developed in the course.</p>
+    <div class="btn-row"><button class="btn" id="go">Start</button></div>
+  </div>`;
+  document.getElementById("go").onclick = renderBackground;
+  window.scrollTo(0,0);
+}
+
+/* ---------- About you ---------- */
+const DISTRICTS = ["Ampara","Anuradhapura","Badulla","Batticaloa","Colombo","Galle","Gampaha","Hambantota","Jaffna","Kalutara","Kandy","Kegalle","Kilinochchi","Kurunegala","Mannar","Matale","Matara","Monaragala","Mullaitivu","Nuwara Eliya","Polonnaruwa","Puttalam","Ratnapura","Trincomalee","Vavuniya","Outside Sri Lanka"];
+function opts(list){ return `<option value="">Choose…</option>` + list.map(v=>`<option>${esc(v)}</option>`).join(""); }
+function renderBackground(){
+  app.innerHTML = `
+  <div class="card">
+    <h2>About you</h2>
+    <p class="small muted">These questions help us make the check fair for students from all schools. Your answers do not change your score.</p>
+    <label class="field" for="bg-medium">Medium you studied in for A/L</label>
+    <select id="bg-medium">${opts(["Sinhala","Tamil","English","Bilingual (two languages)"])}</select>
+    <label class="field" for="bg-stream">A/L stream</label>
+    <select id="bg-stream">${opts(["Physical Science (Maths)","Biological Science","Engineering Technology","Biosystems Technology","Other"])}</select>
+    <label class="field" for="bg-year">Year you sat (or will sit) the A/L</label>
+    <select id="bg-year">${opts(["2024","2025","2026","2027","Other"])}</select>
+    <label class="field" for="bg-district">District of your school</label>
+    <select id="bg-district">${opts(DISTRICTS)}</select>
+    <label class="field" for="bg-field">What do you hope to study?</label>
+    <select id="bg-field">${opts(["Engineering","Science","Medicine or health sciences","IT or computing","Architecture or design","Other","Not sure yet"])}</select>
+    <label class="field">How confident do you feel about studying in English? <span class="opt-note">(1 = not confident, 5 = very confident)</span></label>
+    <div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="conf" value="${n}">${n}</label>`).join("")}</div>
+    <label class="field" for="bg-name">Your name <span class="opt-note">(optional)</span></label>
+    <input type="text" id="bg-name" autocomplete="name">
+    <label class="field" for="bg-contact">WhatsApp number or email <span class="opt-note">(optional, only if you would like us to contact you about the workshop and course)</span></label>
+    <input type="text" id="bg-contact" autocomplete="email">
+    <label class="consent"><input type="checkbox" id="bg-consent"><span>I agree that the Department of Languages, University of Moratuwa may store my answers to improve this check and, if I gave contact details, contact me about the ACALISTEM workshop and course. My answers will not be shared outside the Department.</span></label>
+    <p class="small muted" style="margin-top:6px">You can still take the check without ticking this box. Your answers are then used only to mark your check and are not stored.</p>
+    <div class="warn hidden" id="bg-warn">Please answer the first five questions before you start.</div>
+    <div class="btn-row"><button class="btn" id="bg-next">Continue to Section 1</button></div>
+  </div>`;
+  document.getElementById("bg-next").onclick = async () => {
+    const g = id => document.getElementById(id).value;
+    const conf = (document.querySelector('input[name=conf]:checked')||{}).value || "";
+    const bg = { medium:g("bg-medium"), stream:g("bg-stream"), alYear:g("bg-year"), district:g("bg-district"),
+                 field:g("bg-field"), confidence:conf, name:g("bg-name").trim(), contact:g("bg-contact").trim() };
+    if(!bg.medium||!bg.stream||!bg.alYear||!bg.district||!bg.field){ document.getElementById("bg-warn").classList.remove("hidden"); return; }
+    state.background = bg; state.consent = document.getElementById("bg-consent").checked;
+    beginSession();
+  };
+  window.scrollTo(0,0);
+}
+async function beginSession(){
+  waitCard("Preparing your check…");
+  try{
+    const r = await api({action:"start", background:state.background, consent:state.consent});
+    state.token = r.token; state.current = 0; renderSectionIntro();
+  }catch(e){ problemCard(e, beginSession); }
+}
+
+/* ---------- Section intro ---------- */
+function renderSectionIntro(){
+  const s = SECTIONS[state.current];
+  guard(false);
+  document.getElementById("testbar").classList.add("hidden");
+  const skip = s.optional ? `<button class="btn secondary" id="skip-sec">Skip and see my result</button>` : "";
+  app.innerHTML = `
+  <div class="card">
+    <div class="section-label">Section ${state.current+1} of ${SECTIONS.length}</div>
+    <h2>${esc(s.title)}</h2>
+    <p>${s.intro}</p>
+    <p class="small muted">Tip: ${esc(s.tip)}</p>
+    <div class="facts"><div class="fact"><b>${s.minutes} minutes</b>The timer starts when the questions appear</div></div>
+    <div class="btn-row"><button class="btn" id="start-sec">Start section ${state.current+1}</button>${skip}</div>
+  </div>`;
+  document.getElementById("start-sec").onclick = startSection;
+  if(s.optional) document.getElementById("skip-sec").onclick = ()=>{ state.writing=""; finishCheck(); };
+  window.scrollTo(0,0);
+}
+
+/* ---------- Section ---------- */
+async function startSection(){
+  const s = SECTIONS[state.current];
+  if(!s.optional){
+    waitCard("Loading the questions…");
+    try{
+      const r = await api({action:"section", token:state.token});
+      state.token = r.token; state.content = r.section;
+    }catch(e){ problemCard(e, startSection); return; }
+  } else state.content = {key:s.key};
+  showSection();
+}
+function showSection(){
+  const s = SECTIONS[state.current], c = state.content;
+  guard(!s.optional);
+  state.remaining = s.minutes*60; state.sectionStart = Date.now();
+  document.getElementById("testbar").classList.remove("hidden");
+  document.getElementById("tb-section").textContent = `Section ${state.current+1}: ${s.short}`;
+  document.getElementById("tb-count").textContent = `${s.minutes} minutes`;
+  document.getElementById("tb-progress").style.width = (state.current/SECTIONS.length*100)+"%";
+  updateTimer();
+  clearInterval(state.timerId);
+  state.timerId = setInterval(()=>{
+    state.remaining = Math.max(0, s.minutes*60 - Math.floor((Date.now()-state.sectionStart)/1000));
+    updateTimer();
+    if(state.remaining<=0) finishSection(true);
+  },500);
+
+  let body = "";
+  if(s.type==="mcq") body = renderMcq(s,c);
+  if(s.type==="edit") body = renderEdit(c);
+  if(s.type==="listen") body = renderListen(s,c);
+  if(s.type==="write") body = renderWrite();
+  const last = state.current===SECTIONS.length-1;
+  app.innerHTML = `<div class="card">
+    <div class="section-label">Section ${state.current+1} of ${SECTIONS.length}</div>
+    <h2>${esc(s.title)}</h2>
+    <p class="small muted">${s.intro}</p>
+    ${body}
+    <div class="btn-row"><button class="btn" id="done-sec">${last?"Finish and see my result":"Finish this section"}</button></div>
+  </div>`;
+  wireInputs();
+  document.getElementById("done-sec").onclick = ()=>finishSection(false);
+  window.scrollTo(0,0);
+}
+function updateTimer(){ const t=document.getElementById("tb-timer"); t.textContent=fmt(state.remaining); t.classList.toggle("low", state.remaining<=30); }
+
+function mcqBlock(key,it,i){
+  const name=`${key}${i+1}`;
+  return `<div class="q"><div class="stem"><span class="num">${i+1}.</span>${it.stem}</div>
+    <div class="choices">${it.options.map((o,j)=>`<label class="choice"><input type="radio" name="${name}" value="${j}"><span>${esc(o)}</span></label>`).join("")}</div></div>`;
+}
+function renderMcq(s,c){
+  let out="";
+  if(c.passage) out += `<div class="passage"><h3>${esc(c.passage.title)}</h3>${c.passage.paras.map((p,i)=>`<p><span class="muted small">[${i+1}]</span> ${esc(p)}</p>`).join("")}</div>`;
+  if(c.figures){ if(c.figures.includes("graph")) out+=graphSVG(); if(c.figures.includes("table")) out+=tableHTML(); if(c.figures.includes("flow")) out+=flowSVG(); }
+  return out + (c.items||[]).map((it,i)=>mcqBlock(c.key,it,i)).join("");
+}
+function renderEdit(c){
+  return `<h3>${esc(c.textTitle)}</h3>` + c.lines.map((ln,i)=>{
+    const ws=ln.split(" ");
+    return `<div class="eline"><span class="ln">${i+1}</span>${ws.map((w,j)=>`<button type="button" class="w" data-line="${i}" data-word="${j}">${esc(w)}</button>`).join(" ")}</div>`;
+  }).join("");
+}
+function renderListen(s,c){
+  state.plays = 0;
+  const canTTS = ("speechSynthesis" in window) && typeof SpeechSynthesisUtterance!=="undefined";
+  state.listenAvailable = !!CONFIG.LECTURE_AUDIO_URL || canTTS;
+  if(!state.listenAvailable){
+    return `<div class="warn">Audio is not available on this device, so this section will be skipped and will not count towards your score. Press "Finish this section" to continue.</div>`;
+  }
+  const audio = CONFIG.LECTURE_AUDIO_URL ? `<audio id="lec-audio" src="${CONFIG.LECTURE_AUDIO_URL}" preload="auto"></audio>` : "";
+  return `${audio}<div class="player"><button class="btn" id="play">▶ Play the lecture</button><span class="small" id="play-status">You can play it twice.</span></div>
+    <p class="small muted">If you cannot hear anything, check your volume. If audio does not work on your device, press "Finish this section"; it will not count against you.</p>
+    <label class="consent small" style="margin-top:4px"><input type="checkbox" id="no-audio"><span>I could not hear the audio on this device.</span></label>
+    ${(c.items||[]).map((it,i)=>mcqBlock(c.key,it,i)).join("")}`;
+}
+function playLecture(){
+  const c = state.content;
+  const st = document.getElementById("play-status"), btn = document.getElementById("play");
+  if(state.plays>=2) return;
+  state.plays++; btn.disabled = true; st.textContent = `Playing (${state.plays} of 2)…`;
+  const done = ()=>{ btn.disabled = state.plays>=2; st.textContent = state.plays>=2 ? "You have played the lecture twice." : "You can play it once more."; };
+  if(CONFIG.LECTURE_AUDIO_URL){
+    const a=document.getElementById("lec-audio"); a.currentTime=0; a.onended=done; a.play().catch(done); return;
+  }
+  speechSynthesis.cancel();
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(v=>/en-GB/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang));
+  c.script.forEach((line,k)=>{
+    const u = new SpeechSynthesisUtterance(line);
+    if(v) u.voice=v; u.lang = v ? v.lang : "en-GB"; u.rate = 0.92;
+    if(k===c.script.length-1){ u.onend=done; u.onerror=done; }
+    speechSynthesis.speak(u);
+  });
+}
+function renderWrite(){
+  return graphSVG() + `<label class="field" for="writing">Your description</label>
+    <textarea id="writing" placeholder="Start with an overview of the two stations, then compare the key months with numbers."></textarea>
+    <div class="wordcount" id="wc">0 words</div>`;
+}
+function wireInputs(){
+  app.querySelectorAll(".choice input").forEach(inp=>inp.addEventListener("change",()=>{
+    app.querySelectorAll(`input[name="${inp.name}"]`).forEach(g=>g.closest(".choice").classList.toggle("selected",g.checked));
+    state.answers[inp.name]=Number(inp.value);
+  }));
+  app.querySelectorAll(".w").forEach(b=>b.addEventListener("click",()=>{
+    const li=b.dataset.line, already=b.classList.contains("picked");
+    app.querySelectorAll(`.w[data-line="${li}"]`).forEach(x=>x.classList.remove("picked"));
+    const k=`S${Number(li)+1}`;
+    if(!already){ b.classList.add("picked"); state.answers[k]=Number(b.dataset.word); } else delete state.answers[k];
+  }));
+  const play=document.getElementById("play"); if(play) play.onclick=playLecture;
+  const noA=document.getElementById("no-audio"); if(noA) noA.onchange=()=>{ state.listenAvailable = !noA.checked; };
+  if("speechSynthesis" in window) speechSynthesis.getVoices();
+  const ta=document.getElementById("writing");
+  if(ta){ ta.value=state.writing; ta.oninput=()=>{ state.writing=ta.value; const n=(ta.value.trim().match(/\S+/g)||[]).length; document.getElementById("wc").textContent=`${n} words${n<80?" (aim for 80–120)":n>120?" (a little long: aim for 80–120)":""}`; }; }
+}
+function finishSection(timeUp){
+  clearInterval(state.timerId);
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  const s=SECTIONS[state.current];
+  state.sectionTimes[s.key]=Math.min(s.minutes*60, Math.round((Date.now()-state.sectionStart)/1000));
+  if(s.type==="listen" && state.plays===0) state.listenAvailable = false;
+  if(s.optional) return finishCheck();
+  submitSection(s, timeUp);
+}
+async function submitSection(s, timeUp){
+  const answers={};
+  Object.keys(state.answers).forEach(k=>{ if(k.startsWith(s.key)) answers[k]=state.answers[k]; });
+  waitCard("Saving your answers…");
+  try{
+    const r = await api({action:"submit", token:state.token, answers,
+      listen: s.type==="listen" ? state.listenAvailable : undefined, plays: s.type==="listen" ? state.plays : undefined});
+    state.token = r.token;
+  }catch(e){ problemCard(e, ()=>submitSection(s, timeUp)); return; }
+  state.current++;
+  if(timeUp){
+    app.innerHTML=`<div class="card"><h2>Time is up for this section</h2><p>Your answers have been saved. Take a short break if you need one.</p><div class="btn-row"><button class="btn" id="cont">Continue</button></div></div>`;
+    document.getElementById("cont").onclick=renderSectionIntro; window.scrollTo(0,0);
+  } else renderSectionIntro();
+}
+async function finishCheck(){
+  guard(false);
+  waitCard("Calculating your result…");
+  try{
+    state.result = await api({action:"finish", token:state.token, writing:state.writing});
+  }catch(e){ problemCard(e, finishCheck); return; }
+  state.current = SECTIONS.length;
+  renderResults();
+}
+
+/* ---------- Figures ---------- */
+function graphSVG(){
+  const W=520,H=380,L=58,R=14,T=56,B=46,max=320;
+  const x=i=>L+i*((W-L-R)/11), y=v=>T+(H-T-B)*(1-v/max);
+  let g=`<figure><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Line graph of monthly rainfall at Station A and Station B">`;
+  g+=`<g font-size="16"><line x1="${L}" x2="${L+34}" y1="16" y2="16" stroke="#7a1f2b" stroke-width="3"/><circle cx="${L+17}" cy="16" r="4.5" fill="#7a1f2b"/><text x="${L+42}" y="21">Station A (wet zone)</text>
+      <line x1="${L}" x2="${L+34}" y1="40" y2="40" stroke="#1f5fa8" stroke-width="3" stroke-dasharray="7 5"/><rect x="${L+12.5}" y="35.5" width="9" height="9" fill="#1f5fa8"/><text x="${L+42}" y="45">Station B (dry zone)</text></g>`;
+  for(let v=0;v<=300;v+=50){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ea"/><text x="${L-8}" y="${y(v)+5}" font-size="15" text-anchor="end" fill="#5b6470">${v}</text>`; }
+  RAIN.months.forEach((m,i)=>{ g+=`<text x="${x(i)}" y="${H-B+22}" font-size="13" text-anchor="middle" fill="#5b6470">${m}</text>`; });
+  g+=`<text x="16" y="${(T+H-B)/2}" font-size="15" fill="#5b6470" transform="rotate(-90 16 ${(T+H-B)/2})" text-anchor="middle">Rainfall (mm)</text>`;
+  const path=a=>a.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  g+=`<path d="${path(RAIN.A)}" fill="none" stroke="#7a1f2b" stroke-width="3"/><path d="${path(RAIN.B)}" fill="none" stroke="#1f5fa8" stroke-width="3" stroke-dasharray="7 5"/>`;
+  RAIN.A.forEach((v,i)=>{ g+=`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#7a1f2b"/>`; });
+  RAIN.B.forEach((v,i)=>{ g+=`<rect x="${x(i)-4.5}" y="${y(v)-4.5}" width="9" height="9" fill="#1f5fa8"/>`; });
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" font-size="14" text-anchor="middle" fill="#5b6470">Month</text>`;
+  return g+`</svg><figcaption>Figure 1. Average monthly rainfall at two weather stations (practice data). Gridlines are every 50 mm.</figcaption></figure>`;
+}
+function tableHTML(){
+  return `<figure><table class="data"><thead><tr><th>Concrete mix</th><th>Water–cement ratio</th><th>Strength after 28 days (MPa)</th><th>Cost per m³ (Rs.)</th></tr></thead>
+  <tbody><tr><td>Mix P</td><td class="num">0.40</td><td class="num">42</td><td class="num">24,000</td></tr>
+  <tr><td>Mix Q</td><td class="num">0.50</td><td class="num">35</td><td class="num">21,000</td></tr>
+  <tr><td>Mix R</td><td class="num">0.60</td><td class="num">28</td><td class="num">19,500</td></tr></tbody></table>
+  <figcaption>Table 1. Test results for three concrete mixes (practice data).</figcaption></figure>`;
+}
+function flowSVG(){
+  const W=380, bw=256, bh=44, cx=168;
+  const boxes=[["Raw river water",30],["1. Coagulation: chemicals added",100],["2. Sedimentation: flocs settle",170],["3. Filtration: sand and gravel",240]];
+  let g=`<figure><svg viewBox="0 0 ${W} 640" width="100%" style="max-width:420px" role="img" aria-label="Flow chart of a water treatment process">
+  <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6470"/></marker></defs>`;
+  const box=(t,yy,fill)=>`<rect x="${cx-bw/2}" y="${yy}" width="${bw}" height="${bh}" rx="8" fill="${fill||"#f6e9eb"}" stroke="#7a1f2b"/><text x="${cx}" y="${yy+27}" font-size="14" text-anchor="middle">${t}</text>`;
+  const arrow=(y1,y2)=>`<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#5b6470" stroke-width="2" marker-end="url(#ah)"/>`;
+  boxes.forEach(([t,yy],k)=>{ g+=box(t,yy,k===0?"#eef0f2":null); if(k<boxes.length-1) g+=arrow(yy+bh,boxes[k+1][1]-2); });
+  g+=arrow(284,316);
+  g+=`<polygon points="${cx},318 ${cx+95},358 ${cx},398 ${cx-95},358" fill="#fff3e0" stroke="#a35d00"/><text x="${cx}" y="354" font-size="13" text-anchor="middle">Turbidity</text><text x="${cx}" y="371" font-size="13" text-anchor="middle">≤ 5 NTU?</text>`;
+  g+=`<path d="M${cx+95},358 H${W-12} V262 H${cx+bw/2+4}" fill="none" stroke="#a35d00" stroke-width="2" marker-end="url(#ah)"/><text x="${W-16}" y="352" font-size="13" text-anchor="end" fill="#a35d00">No</text>`;
+  g+=arrow(398,438)+`<text x="${cx+8}" y="424" font-size="13" fill="#1f7a4d">Yes</text>`;
+  g+=box("4. Disinfection: chlorine",440)+arrow(484,508)+box("5. Storage reservoir",510)+arrow(554,578)+box("Supply to homes",580,"#eef0f2");
+  return g+`</svg><figcaption>Figure 2. Stages in a water treatment plant. NTU = a unit of cloudiness (turbidity).</figcaption></figure>`;
+}
+
+function levelOf(pct){ if(pct>=70) return {cls:"s",label:"Strength",color:"var(--green)"}; if(pct>=45) return {cls:"d",label:"Developing",color:"var(--blue)"}; return {cls:"f",label:"Focus area",color:"var(--amber)"}; }
+
+/* ---------- Results ---------- */
+function renderResults(){
+  document.getElementById("testbar").classList.add("hidden");
+  const r=state.result, band=BANDS.find(b=>b.id===r.band);
+  const ranked=scoredSections().filter(s=>r.sec[s.key].available).map(s=>({s,pct:r.sec[s.key].pct})).sort((a,b)=>a.pct-b.pct);
+  const weakest=ranked.filter(x=>x.pct<70).slice(0,3);
+  const steps=(weakest.length?weakest:ranked.slice(0,2)).map(x=>`<li><b>${esc(x.s.short)}:</b> ${esc(x.s.next)}</li>`).join("");
+  const first=state.background.name?esc(state.background.name.split(" ")[0])+", here":"Here";
+  const words=(state.writing.trim().match(/\S+/g)||[]).length;
+  const writingCard = words ? `<div class="card"><h2>Your writing (not scored)</h2>
+      <div class="writing-box">${esc(state.writing.trim())}</div>
+      <p class="small muted" style="margin-top:8px">${words} words. Check your own writing: Did you start with an overview? Did you compare the two stations? Did you use numbers and words such as "peaked", "rose" and "fell"? Did you use the past tense consistently?</p></div>` : "";
+  app.innerHTML=`
+  <div class="card">
+    <div class="section-label">Your result</div>
+    <h1>${first} is your Uni-Ready result</h1>
+    <div class="score-hero"><div class="score-big">${r.score}<small> / 100</small></div><div><span class="band-chip band-${band.id}">${esc(band.name)}</span></div></div>
+    <p style="margin-top:12px">${esc(band.text)}</p>
+  </div>
+  <div class="card">
+    <h2>Your skill profile</h2>
+    <p class="small muted">Each section is short, so treat these as a guide rather than exact measurements. Speaking is not tested here.</p>
+    <div class="bars">${scoredSections().map(s=>{ const v=r.sec[s.key];
+      if(!v.available) return `<div class="bar-row"><div class="bar-label"><span>${esc(s.short)}</span><span class="tag n">Not tested</span></div><div class="bar-track"></div></div>`;
+      const lv=levelOf(v.pct);
+      return `<div class="bar-row"><div class="bar-label"><span>${esc(s.short)}</span><span class="tag ${lv.cls}">${lv.label}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(v.pct,3)}%;background:${lv.color}"></div></div></div>`; }).join("")}</div>
+    <h3>${weakest.length?"What to work on next":"To keep improving"}</h3>
+    <ul class="steps">${steps}</ul>
+  </div>
+  ${writingCard}
+  <div class="card">
+    <h2>How ACALISTEM can help you</h2>
+    <div class="reco"><p style="margin:0">${esc(band.reco)}</p></div>
+    <p class="small" style="margin-top:12px">${esc(CONFIG.WORKSHOP_TEXT)}<br>${esc(CONFIG.COURSE_TEXT)}</p>
+    <div class="btn-row"><a class="btn" href="${CONFIG.WORKSHOP_URL}" target="_blank" rel="noopener">Register for the free workshop</a><a class="btn secondary" href="${CONFIG.APPLY_URL}" target="_blank" rel="noopener">Apply for ACALISTEM</a></div>
+    <div class="btn-row no-print"><button class="btn secondary" id="print">Save or print my result</button><a class="btn secondary" href="${CONFIG.COURSE_PAGE_URL}" target="_blank" rel="noopener">About the course</a></div>
+    <p class="small muted" style="margin-top:12px">${esc(CONFIG.CONTACT_TEXT)}</p>
+    <p class="note">This is a free, indicative readiness check from the Department of Languages, University of Moratuwa, which also runs the ACALISTEM course. It is not an official English qualification, and it does not affect university admission or placement. Your score shows how you did on this check today; with practice, your skills can grow quickly. ${esc(CONFIG.VERSION)}. Completed ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
+  </div>`;
+  document.getElementById("print").onclick=()=>window.print();
+  window.scrollTo(0,0);
+}
+
+renderWelcome();
+</script>
+</body>
+</html>
