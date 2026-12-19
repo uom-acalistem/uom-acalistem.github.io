@@ -559,7 +559,8 @@ function renderResults(){
   const ranked=scoredSections().filter(s=>r.sec[s.key].available).map(s=>({s,pct:r.sec[s.key].pct})).sort((a,b)=>a.pct-b.pct);
   const weakest=ranked.filter(x=>x.pct<70).slice(0,3);
   const steps=(weakest.length?weakest:ranked.slice(0,2)).map(x=>`<li><b>${esc(x.s.short)}:</b> ${esc(x.s.next)}</li>`).join("");
-  const first=state.background.name?esc(state.background.name.split(" ")[0])+", here":"Here";
+  const nm=(state.background.name.split(/\s+/)[0]||"").replace(/[^\p{L}\p{M}'-]/gu,"");
+  const first=nm.length>=2?esc(nm.charAt(0).toUpperCase()+nm.slice(1))+", here":"Here";
   const words=(state.writing.trim().match(/\S+/g)||[]).length;
   const writingCard = words ? `<div class="card"><h2>Your writing (not scored)</h2>
       <div class="writing-box">${esc(state.writing.trim())}</div>
