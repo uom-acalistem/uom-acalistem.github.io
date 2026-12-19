@@ -36,7 +36,7 @@
   .fact{background:var(--maroon-soft);border-radius:10px;padding:10px 12px;font-size:14px}
   .fact b{display:block;font-size:18px;color:var(--maroon)}
   label.field{display:block;font-weight:600;margin:14px 0 6px}
-  select,input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9ced4;border-radius:8px;background:#fff}
+  select,input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9ced4;border-radius:8px;background:#fff}
   textarea{min-height:190px;resize:vertical}
   .opt-note{font-weight:400;color:var(--muted);font-size:14px}
   .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px}
@@ -312,10 +312,13 @@ function renderBackground(){
     <div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="conf" value="${n}">${n}</label>`).join("")}</div>
     <label class="field" for="bg-name">Your name <span class="opt-note">(optional)</span></label>
     <input type="text" id="bg-name" autocomplete="name">
-    <label class="field" for="bg-contact">WhatsApp number or email <span class="opt-note">(optional, only if you would like us to contact you about the workshop and course)</span></label>
-    <input type="text" id="bg-contact" autocomplete="email">
+    <label class="field" for="bg-email">Email address <span class="opt-note">(we will send your result here; we will not share your email)</span></label>
+    <input type="email" id="bg-email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+    <div class="warn hidden" id="bg-email-warn">Please enter a valid email address so that we can send you your result.</div>
+    <label class="field" for="bg-contact">WhatsApp number <span class="opt-note">(optional, only if you would like us to contact you about the workshop and course)</span></label>
+    <input type="text" id="bg-contact" autocomplete="tel" inputmode="tel">
     <label class="consent"><input type="checkbox" id="bg-consent"><span>I agree that the Department of Languages, University of Moratuwa may store my answers to improve this check and, if I gave contact details, contact me about the ACALISTEM workshop and course. My answers will not be shared outside the Department.</span></label>
-    <p class="small muted" style="margin-top:6px">You can still take the check without ticking this box. Your answers are then used only to mark your check and are not stored.</p>
+    <p class="small muted" style="margin-top:6px">You can still take the check without ticking this box. Your answers and email address are then used only to mark your check and send you your result, and are not stored.</p>
     <div class="warn hidden" id="bg-warn">Please answer the first five questions before you start.</div>
     <div class="btn-row"><button class="btn" id="bg-next">Continue to Section 1</button></div>
   </div>`;
@@ -323,8 +326,11 @@ function renderBackground(){
     const g = id => document.getElementById(id).value;
     const conf = (document.querySelector('input[name=conf]:checked')||{}).value || "";
     const bg = { medium:g("bg-medium"), stream:g("bg-stream"), alYear:g("bg-year"), district:g("bg-district"),
-                 field:g("bg-field"), confidence:conf, name:g("bg-name").trim(), contact:g("bg-contact").trim() };
+                 field:g("bg-field"), confidence:conf, name:g("bg-name").trim(), contact:g("bg-contact").trim(), email:g("bg-email").trim() };
     if(!bg.medium||!bg.stream||!bg.alYear||!bg.district||!bg.field){ document.getElementById("bg-warn").classList.remove("hidden"); return; }
+    const badEmail = !bg.email || !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[A-Za-z]{2,}$/.test(bg.email);
+    document.getElementById("bg-email-warn").classList.toggle("hidden", !badEmail);
+    if(badEmail){ document.getElementById("bg-email").focus(); return; }
     state.background = bg; state.consent = document.getElementById("bg-consent").checked;
     beginSession();
   };
@@ -562,6 +568,12 @@ function renderResults(){
   const nm=(state.background.name.split(/\s+/)[0]||"").replace(/[^\p{L}\p{M}'-]/gu,"");
   const first=nm.length>=2?esc(nm.charAt(0).toUpperCase()+nm.slice(1))+", here":"Here";
   const words=(state.writing.trim().match(/\S+/g)||[]).length;
+  const em=state.background.email;
+  const mailNote = !em ? "" : r.emailed==="yes"
+    ? `<p class="small" style="margin:8px 0 0">A copy of this result has been sent to <b>${esc(em)}</b>. If you cannot find it, check your Spam or Promotions folder.</p>`
+    : r.emailed==="queued"
+    ? `<p class="small" style="margin:8px 0 0">Many students are taking the check today, so a copy of this result will reach <b>${esc(em)}</b> within 24 hours. You can also use "Save or print my result" below.</p>`
+    : `<p class="small muted" style="margin:8px 0 0">We could not email this result to ${esc(em)} this time. Please use "Save or print my result" below to keep a copy.</p>`;
   const writingCard = words ? `<div class="card"><h2>Your writing (not scored)</h2>
       <div class="writing-box">${esc(state.writing.trim())}</div>
       <p class="small muted" style="margin-top:8px">${words} words. Check your own writing: Did you start with an overview? Did you compare the two stations? Did you use numbers and words such as "peaked", "rose" and "fell"? Did you use the past tense consistently?</p></div>` : "";
@@ -571,6 +583,7 @@ function renderResults(){
     <h1>${first} is your Uni-Ready result</h1>
     <div class="score-hero"><div class="score-big">${r.score}<small> / 100</small></div><div><span class="band-chip band-${band.id}">${esc(band.name)}</span></div></div>
     <p style="margin-top:12px">${esc(band.text)}</p>
+    ${mailNote}
   </div>
   <div class="card">
     <h2>Your skill profile</h2>
