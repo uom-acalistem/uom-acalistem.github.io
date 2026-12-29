@@ -102,6 +102,20 @@
   .note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
   .hidden{display:none !important}
   .warn{background:var(--amber-soft);color:#6b3d00;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+  .beta{background:var(--amber-soft);color:#6b3d00;border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;font-size:15px;margin:0 0 14px}
+  .hs-box{background:#fff8e1;border:2px solid #c9a227;border-radius:12px;padding:14px 14px 12px;margin:14px 0 4px}
+  .hs-box h3{margin:0 0 6px;color:var(--maroon)}
+  .hs-box p{margin:0 0 10px}
+  .hs-box .btn-row{margin-top:6px}
+  .ladder{display:grid;gap:8px;margin:6px 0 12px}
+  .rung{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+  .rung.here{border:2px solid var(--maroon);background:var(--maroon-soft)}
+  .rung-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+  .rung .band-chip{font-size:14px;padding:3px 10px}
+  .rung-range{font-weight:700;font-variant-numeric:tabular-nums}
+  .you{margin-left:auto;font-size:13px;font-weight:700;color:#fff;background:var(--maroon);border-radius:999px;padding:2px 10px}
+  ul.legend{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
+  ul.legend li{display:flex;align-items:center;gap:8px}
   footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 14px 30px}
   @media (max-width:520px){ h1{font-size:22px} .score-big{font-size:46px} .card{padding:16px 14px} }
   @media print{ header.top,.testbar,.btn-row,footer,.no-print{display:none !important} body{background:#fff} .card{border:0;padding:0} }
@@ -150,25 +164,33 @@ const CONFIG = {
   WORKSHOP_TEXT: "Free Orientation Workshop: Saturday 23 January 2027, 9.00 a.m.–2.00 p.m., Engineering Faculty Auditorium, University of Moratuwa (limited seats; register by Wednesday 20 January)",
   COURSE_TEXT: "Free Session Zero (online): Saturday 30 January 2027, 7.30 p.m. · ACALISTEM Intake 3 classes begin Wednesday 3 February 2027 · Wednesdays and Saturdays, 7.30–9.00 p.m. on Zoom",
   CONTACT_TEXT: "Questions? Call 011 264 0497 or the ACALISTEM hotlines listed on the course page.",
-  VERSION: "Form A, v3.0 (December 2026)"
+  VERSION: "Form A, v3.0 (December 2026)",
+  BETA: true,   // Trial (beta) version. Set to false when the official check goes live on 1 January 2027.
+  OFFICIAL_DATE_TEXT: "Friday 1 January 2027"
 };
 
 /* ============================================================
-   BANDS (score out of 100) - to be confirmed by the lecturer panel
+   BANDS (score out of 100) - to be confirmed by the lecturer panel.
+   The server decides each student's band; keep these ranges the
+   same as the server's.
    ============================================================ */
 const BANDS = [
   { min:0,  max:39,  id:1, name:"Foundation Builder",
-    text:"You can follow simple English, but university STEM texts, lectures and writing tasks will feel demanding at first.",
-    reco:"ACALISTEM is designed for students at exactly this point. Join the free Orientation Workshop on 23 January to see how the course works, then join the course. Over 20 weeks you will build core reading, listening, writing and speaking skills, academic vocabulary and grammar, step by step, with University of Moratuwa lecturers." },
+    short:"You can understand simple English. University English is still hard for you.",
+    text:"You can understand simple English. But university English is still difficult for you. For example, you may find it hard to read a science textbook, follow a lecture in English or write a report. Many students start at this level. With regular practice and the right help, you can improve quickly.",
+    reco:"ACALISTEM is made for students at your level. First, come to the free Orientation Workshop on 23 January to see how the course works. Then join the course. In 20 weeks, University of Moratuwa lecturers will help you, step by step, to read, listen, write and speak better in English. You will also learn the words and grammar you need for university." },
   { min:40, max:59,  id:2, name:"Developing",
-    text:"You understand much of a STEM text or lecture, but you miss some details, and academic grammar and writing conventions are still new to you.",
-    reco:"ACALISTEM will help you read and listen with more confidence, use academic grammar and vocabulary accurately, and describe graphs, processes and data in clear English before your first semester begins." },
+    short:"You understand the main ideas, but you miss some details.",
+    text:"You can understand the main ideas in a science text or a lecture in English. But you miss some details. The grammar and the rules for writing university reports are still new to you. With practice, you can move up to the next band before your university studies begin.",
+    reco:"ACALISTEM will help you read and listen with more confidence. You will learn to use academic words and grammar correctly. You will also learn to explain graphs, tables and processes in clear English before your first semester begins." },
   { min:60, max:74,  id:3, name:"Nearly Ready",
-    text:"You handle STEM English reasonably well. A few skills, shown in your profile below, need more work.",
-    reco:"ACALISTEM's technical and scientific communication units (summarising, paraphrasing, IMRaD reports, citation and referencing) and its presentation work will turn 'nearly ready' into 'confident'." },
+    short:"You can do many university tasks. A few skills need more work.",
+    text:"You understand most science and technology English well, and you can follow most texts and lectures. But a few skills still need more work. Your skill profile below shows which skills these are.",
+    reco:"ACALISTEM will help you with the skills you will use most at university: summarising, writing ideas in your own words (paraphrasing), writing lab reports, showing where your information comes from (referencing) and giving presentations. This will help you go from 'nearly ready' to fully ready." },
   { min:75, max:100, id:4, name:"University-Ready",
-    text:"You are well prepared to read, listen and learn STEM subjects in English.",
-    reco:"You already have strong skills. ACALISTEM's advanced communication, academic writing, research and AI-enabled learning units will help you excel in your first year and lead group projects with confidence." }
+    short:"You can handle most university English: textbooks, lectures and reports.",
+    text:"You handle science and technology English well, and you can understand most texts and lectures. At university you will also need to follow long lectures, write lab and project reports and give presentations, all in English.",
+    reco:"You already have strong skills. ACALISTEM's advanced lessons on academic writing, presentations, research skills and using AI tools for learning will help you do even better in your first year. Start with the free Orientation Workshop on 23 January. Workshop participants can be considered for entry-level scholarships." }
 ];
 
 /* ============================================================
@@ -181,31 +203,31 @@ const SECTIONS = [
   { key:"V", title:"Academic and technical vocabulary", short:"Vocabulary", minutes:5, type:"mcq",
     intro:"Choose the meaning that best matches the word in bold, as it is used in the sentence.",
     tip:"Use the science context to work out the meaning.",
-    next:"Learn ten words a week from the Academic Word List and your subject's technical vocabulary, and write one science sentence with each word." },
+    next:"Learn about ten new words every week. Choose them from the Academic Word List (a list of words that are common in university texts) and from your own subject. Write one science sentence with each new word." },
   { key:"G", title:"Grammar for academic writing", short:"Academic grammar", minutes:4, type:"mcq",
     intro:"Choose the option that is grammatically correct and appropriate for academic writing.",
     tip:"Think about the formal grammar used in reports: passives, agreement, hedging and relative clauses.",
-    next:"Study the grammar of real lab reports: passive verbs in the Methods, cautious language ('may', 'suggest') in the Discussion, and long noun phrases." },
+    next:"Read real lab reports and notice their grammar. For example, writers often use the passive ('The sample was heated') and careful words such as 'may' and 'suggests'. Try to use these in your own sentences." },
   { key:"S", title:"Speed reading: find the extra word", short:"Reading speed", minutes:4, type:"edit",
     intro:"Each line of this text has <b>one extra word</b> that should not be there. Tap or click the extra word in each line. Work quickly: this section measures reading speed.",
     tip:"Read for meaning. The extra word makes the sentence wrong.",
-    next:"Read a short English science article every day and time yourself. Try to read a little faster each week while still understanding the main points." },
+    next:"Read a short science article in English every day and time yourself. Try to read a little faster each week, but make sure you still understand the main points." },
   { key:"R", title:"Reading a STEM text", short:"Reading comprehension", minutes:9, type:"mcq",
     intro:"Read the text, then answer the questions. You can scroll back to the text at any time.",
     tip:"Find the part of the text each question refers to before you choose.",
-    next:"After reading a science paragraph, write its main idea in one sentence, then check how each detail supports it. Notice how writers show caution ('may', 'some studies suggest')." },
+    next:"After you read a science paragraph, write its main idea in one sentence. Then check how the other sentences support that idea. Also notice careful words such as 'may' and 'some studies suggest'." },
   { key:"L", title:"Listening to a mini-lecture", short:"Lecture listening", minutes:6, type:"listen",
     intro:"You will hear a short engineering lecture (about 90 seconds). You can play it <b>twice</b>. Read the questions first, then answer while or after you listen. Please use headphones or turn the volume up.",
     tip:"Listen for signposts such as 'first', 'second', 'for example' and 'so'.",
-    next:"Watch short English science lectures with subtitles off, and note the speaker's main points and signpost words. Then check with the subtitles on." },
+    next:"Watch short science lectures in English with the subtitles off. Write down the main points, and words such as 'first', 'next' and 'so' that tell you what is coming. Then watch again with the subtitles on and check." },
   { key:"D", title:"Graphs, tables and process flows", short:"Graphs, data and processes", minutes:7, type:"mcq",
     intro:"Study the graph, the table and the flow chart, then choose the answer that describes them accurately. The data are for practice only.",
     tip:"Check labels, units and arrows carefully before you answer.",
-    next:"Practise describing graphs, tables and flow charts in English with phrases such as 'more than seven times', 'fell by one third', 'peaked in October' and 'is returned to'." },
+    next:"Practise describing graphs, tables and flow charts in English. Use phrases such as 'rose sharply', 'fell by one third', 'reached its highest point in October' and 'is sent back to'." },
   { key:"W", title:"Academic writing conventions", short:"Academic writing conventions", minutes:5, type:"mcq",
     intro:"These questions test how academic and scientific texts are written: paraphrasing, report structure, citation, cohesion and style.",
     tip:"Think about what a university lecturer would expect in a report.",
-    next:"Practise paraphrasing short science passages in your own words, always with a citation, and learn what goes in each IMRaD section of a report." },
+    next:"Practise writing short science passages in your own words (paraphrasing), and always say where the idea came from (citation). Also learn what goes in each part of a report: Introduction, Methods, Results and Discussion." },
   { key:"X", title:"Writing task (optional, not scored)", short:"Writing", minutes:8, type:"write", optional:true,
     intro:"Look at Figure 1 again. In <b>80–120 words</b>, describe the main trends in rainfall at the two stations and compare them. This task is not included in your score, but it helps you see how well you can explain data in writing.",
     tip:"Start with an overview, then give two or three key comparisons with numbers.",
@@ -258,6 +280,30 @@ function problemCard(err, retry){
   window.scrollTo(0,0);
 }
 
+/* ---------- Trial (beta) notice and high-scorer box ---------- */
+function betaNotice(where){
+  if(!CONFIG.BETA) return "";
+  return where==="result"
+    ? `<div class="beta"><b>Trial version.</b> You took the trial (beta) version of this check. The official check will be available here from ${esc(CONFIG.OFFICIAL_DATE_TEXT)}, and you are welcome to take it again then.</div>`
+    : `<div class="beta"><b>Trial version.</b> This is the trial (beta) version of the check. You can take it now. The official check will be available here from ${esc(CONFIG.OFFICIAL_DATE_TEXT)}.</div>`;
+}
+function highScorerBox(band){
+  if(!band || band.id!==4) return "";
+  return `<div class="hs-box">
+      <h3>Don't stop here: join the free workshop</h3>
+      <p>You did well. Come to the free Orientation Workshop on Saturday 23 January at the University of Moratuwa. Workshop participants can be considered for ACALISTEM's entry-level scholarships.</p>
+      <div class="btn-row"><a class="btn" href="${CONFIG.WORKSHOP_URL}" target="_blank" rel="noopener">Register for the free workshop</a></div>
+      <p class="small" style="margin:8px 0 0">Register by Wednesday 20 January. Seats are limited.</p>
+    </div>`;
+}
+
+function bandScale(currentId){
+  return BANDS.slice().reverse().map(b=>`<div class="rung${b.id===currentId?" here":""}">
+      <div class="rung-head"><span class="band-chip band-${b.id}">${esc(b.name)}</span><span class="rung-range">${b.min}–${b.max}</span>${b.id===currentId?`<span class="you">You are here</span>`:""}</div>
+      <div class="small">${esc(b.short)}</div>
+    </div>`).join("");
+}
+
 /* ---------- Copy protection (light) ---------- */
 function guard(on){
   document.body.classList.toggle("no-copy", on);
@@ -272,6 +318,7 @@ function renderWelcome(){
   const mins = scoredSections().reduce((a,s)=>a+s.minutes,0);
   app.innerHTML = `
   <div class="card">
+    ${betaNotice("welcome")}
     <h1>Are you Uni-Ready? Free STEM English Check</h1>
     <p>Find out how ready you are to study science, technology, engineering or mathematics in English at university. This check is challenging on purpose: it uses the kind of English you will meet in your first year.</p>
     <div class="facts">
@@ -556,7 +603,7 @@ function flowSVG(){
   return g+`</svg><figcaption>Figure 2. Stages in a water treatment plant. NTU = a unit of cloudiness (turbidity).</figcaption></figure>`;
 }
 
-function levelOf(pct){ if(pct>=70) return {cls:"s",label:"Strength",color:"var(--green)"}; if(pct>=45) return {cls:"d",label:"Developing",color:"var(--blue)"}; return {cls:"f",label:"Focus area",color:"var(--amber)"}; }
+function levelOf(pct){ if(pct>=70) return {cls:"s",label:"Strong",color:"var(--green)"}; if(pct>=45) return {cls:"d",label:"Needs more practice",color:"var(--blue)"}; return {cls:"f",label:"Work on this first",color:"var(--amber)"}; }
 
 /* ---------- Results ---------- */
 function renderResults(){
@@ -568,6 +615,7 @@ function renderResults(){
   const nm=(state.background.name.split(/\s+/)[0]||"").replace(/[^\p{L}\p{M}'-]/gu,"");
   const first=nm.length>=2?esc(nm.charAt(0).toUpperCase()+nm.slice(1))+", here":"Here";
   const words=(state.writing.trim().match(/\S+/g)||[]).length;
+  const notTested=scoredSections().some(s=>!r.sec[s.key].available);
   const em=state.background.email;
   const mailNote = !em ? "" : r.emailed==="yes"
     ? `<p class="small" style="margin:8px 0 0">A copy of this result has been sent to <b>${esc(em)}</b>. If you cannot find it, check your Spam or Promotions folder.</p>`
@@ -579,19 +627,35 @@ function renderResults(){
       <p class="small muted" style="margin-top:8px">${words} words. Check your own writing: Did you start with an overview? Did you compare the two stations? Did you use numbers and words such as "peaked", "rose" and "fell"? Did you use the past tense consistently?</p></div>` : "";
   app.innerHTML=`
   <div class="card">
+    ${betaNotice("result")}
     <div class="section-label">Your result</div>
     <h1>${first} is your Uni-Ready result</h1>
     <div class="score-hero"><div class="score-big">${r.score}<small> / 100</small></div><div><span class="band-chip band-${band.id}">${esc(band.name)}</span></div></div>
     <p style="margin-top:12px">${esc(band.text)}</p>
+    ${highScorerBox(band)}
     ${mailNote}
   </div>
   <div class="card">
+    <h2>What your score means</h2>
+    <p>Your score is out of 100. It shows how many questions you answered correctly in the timed sections of the check. The writing task is not part of your score.</p>
+    <p>Scores are put into four bands. Your band is marked below.</p>
+    <div class="ladder">${bandScale(band.id)}</div>
+    <p class="small muted" style="margin:0">Your band is only a guide. It is not a final mark. With practice, your English can improve quickly.</p>
+  </div>
+  <div class="card">
     <h2>Your skill profile</h2>
-    <p class="small muted">Each section is short, so treat these as a guide rather than exact measurements. Speaking is not tested here.</p>
+    <p class="small">This shows how you did in each section. The coloured bar shows how many of the questions in that section you answered correctly.</p>
+    <ul class="legend small">
+      <li><span class="tag s">Strong</span>70% or more correct</li>
+      <li><span class="tag d">Needs more practice</span>45% to 69% correct</li>
+      <li><span class="tag f">Work on this first</span>less than 45% correct</li>
+    </ul>
+    <p class="small muted">Each section has only a few questions, so use this as a guide. Speaking is not tested in this check.</p>
     <div class="bars">${scoredSections().map(s=>{ const v=r.sec[s.key];
       if(!v.available) return `<div class="bar-row"><div class="bar-label"><span>${esc(s.short)}</span><span class="tag n">Not tested</span></div><div class="bar-track"></div></div>`;
       const lv=levelOf(v.pct);
-      return `<div class="bar-row"><div class="bar-label"><span>${esc(s.short)}</span><span class="tag ${lv.cls}">${lv.label}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(v.pct,3)}%;background:${lv.color}"></div></div></div>`; }).join("")}</div>
+      return `<div class="bar-row"><div class="bar-label"><span>${esc(s.short)}</span><span class="tag ${lv.cls}">${v.pct}% · ${lv.label}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(v.pct,3)}%;background:${lv.color}"></div></div></div>`; }).join("")}</div>
+    ${notTested?`<p class="small muted" style="margin-top:10px">Not tested: the lecture audio did not play on your device, so this section was not counted in your score.</p>`:""}
     <h3>${weakest.length?"What to work on next":"To keep improving"}</h3>
     <ul class="steps">${steps}</ul>
   </div>
@@ -603,7 +667,7 @@ function renderResults(){
     <div class="btn-row"><a class="btn" href="${CONFIG.WORKSHOP_URL}" target="_blank" rel="noopener">Register for the free workshop</a><a class="btn secondary" href="${CONFIG.APPLY_URL}" target="_blank" rel="noopener">Apply for ACALISTEM</a></div>
     <div class="btn-row no-print"><button class="btn secondary" id="print">Save or print my result</button><a class="btn secondary" href="${CONFIG.COURSE_PAGE_URL}" target="_blank" rel="noopener">About the course</a></div>
     <p class="small muted" style="margin-top:12px">${esc(CONFIG.CONTACT_TEXT)}</p>
-    <p class="note">This is a free, indicative readiness check from the Department of Languages, University of Moratuwa, which also runs the ACALISTEM course. It is not an official English qualification, and it does not affect university admission or placement. Your score shows how you did on this check today; with practice, your skills can grow quickly. ${esc(CONFIG.VERSION)}. Completed ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
+    <p class="note">This is a free check from the Department of Languages, University of Moratuwa, which also runs the ACALISTEM course. It is only a guide to your level. It is not an official English qualification, and it does not affect your university admission or placement. Your score shows how you did on this check today. With practice, your skills can grow quickly. ${esc(CONFIG.VERSION)}${CONFIG.BETA?", trial version":""}. Completed ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
   </div>`;
   document.getElementById("print").onclick=()=>window.print();
   window.scrollTo(0,0);
