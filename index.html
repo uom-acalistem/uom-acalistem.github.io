@@ -116,9 +116,21 @@
   .you{margin-left:auto;font-size:13px;font-weight:700;color:#fff;background:var(--maroon);border-radius:999px;padding:2px 10px}
   ul.legend{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
   ul.legend li{display:flex;align-items:center;gap:8px}
+  ul.rules{padding-left:20px;margin:0 0 12px}
+  ul.rules li{margin-bottom:4px}
+  ol.steps-list{padding-left:22px;margin:0 0 14px}
+  ol.steps-list li{margin-bottom:6px}
+  ol.steps-list + h2{margin-top:18px}
+  #wm{position:fixed;inset:0;pointer-events:none;z-index:4;background-repeat:repeat}
+  body.away #app{filter:blur(10px)}
+  #notice{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+  .notice-box{background:#fff;border-radius:12px;max-width:440px;width:100%;padding:20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .rule-note{background:var(--amber-soft);color:#6b3d00;border-radius:8px;padding:8px 10px;margin:10px 0 0}
   footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 14px 30px}
   @media (max-width:520px){ h1{font-size:22px} .score-big{font-size:46px} .card{padding:16px 14px} }
-  @media print{ header.top,.testbar,.btn-row,footer,.no-print{display:none !important} body{background:#fff} .card{border:0;padding:0} }
+  @media print{ header.top,.testbar,.btn-row,footer,.no-print{display:none !important} body{background:#fff} .card{border:0;padding:0}
+    body.no-copy #app, body.no-copy #wm, body.no-copy #notice{display:none !important}
+    body.no-copy:before{content:"Printing is not allowed during the check.";display:block;padding:24px;font-size:18px} }
 .loading{display:flex;align-items:center;gap:12px;font-size:17px;padding:12px 0}
 .spinner{width:22px;height:22px;border:3px solid #e3e6ea;border-top-color:var(--maroon,#7a1f2b);border-radius:50%;animation:spin .9s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -164,7 +176,7 @@ const CONFIG = {
   WORKSHOP_TEXT: "Free Orientation Workshop: Saturday 23 January 2027, 9.00 a.m.–2.00 p.m., Engineering Faculty Auditorium, University of Moratuwa (limited seats; register by Wednesday 20 January)",
   COURSE_TEXT: "Free Session Zero (online): Saturday 30 January 2027, 7.30 p.m. · ACALISTEM Intake 3 classes begin Wednesday 3 February 2027 · Wednesdays and Saturdays, 7.30–9.00 p.m. on Zoom",
   CONTACT_TEXT: "Questions? Call 011 264 0497 or the ACALISTEM hotlines listed on the course page.",
-  VERSION: "Form A, v3.0 (December 2026)",
+  VERSION: "Bank v4.0 (January 2027)",
   BETA: true,   // Trial (beta) version. Set to false when the official check goes live on 1 January 2027.
   OFFICIAL_DATE_TEXT: "Friday 1 January 2027"
 };
@@ -304,13 +316,89 @@ function bandScale(currentId){
     </div>`).join("");
 }
 
-/* ---------- Copy protection (light) ---------- */
+/* ---------- Test protection ----------
+   A web page cannot block screenshots, a second phone, or other tabs and apps.
+   During a timed section this page blocks copying, printing and right-click,
+   blurs the questions when the student leaves the page, shows a warning when
+   they come back, and adds a faint watermark with their email. It counts these
+   events and sends the counts with the result (saved in the results Sheet). */
+const integ = { n:0, s:0, p:0, c:0, k:0, e:0, awayAt:0 };
+function testOn(){ return document.body.classList.contains("no-copy") && !document.getElementById("testbar").classList.contains("hidden"); }
+function inField(e){ return !!(e.target && e.target.closest && e.target.closest("textarea,input[type=text]")); }
 function guard(on){
   document.body.classList.toggle("no-copy", on);
+  watermark(on);
+  if(!on){ integ.awayAt = 0; document.body.classList.remove("away"); }
 }
+function watermark(on){
+  let wm = document.getElementById("wm");
+  if(!on){ if(wm) wm.remove(); return; }
+  if(wm) return;
+  const label = esc((state.background.email || "ACALISTEM Uni-Ready Check").slice(0, 60));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200"><text x="20" y="110" transform="rotate(-24 170 100)" font-family="Arial, sans-serif" font-size="15" fill="#7a1f2b" fill-opacity="0.09">${label}</text></svg>`;
+  wm = document.createElement("div"); wm.id = "wm"; wm.setAttribute("aria-hidden", "true");
+  wm.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+  document.body.appendChild(wm);
+}
+function notice(title, text){
+  let m = document.getElementById("notice");
+  if(!m){
+    m = document.createElement("div"); m.id = "notice"; m.className = "hidden";
+    m.setAttribute("role", "alertdialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "notice-t");
+    m.innerHTML = `<div class="notice-box"><h2 id="notice-t"></h2><p id="notice-p"></p><div class="btn-row"><button class="btn" id="notice-ok">OK, continue</button></div></div>`;
+    document.body.appendChild(m);
+    document.getElementById("notice-ok").onclick = ()=>m.classList.add("hidden");
+  }
+  document.getElementById("notice-t").textContent = title;
+  document.getElementById("notice-p").textContent = text;
+  m.classList.remove("hidden");
+}
+function leftPage(){ if(!testOn() || integ.awayAt) return; integ.awayAt = Date.now(); document.body.classList.add("away"); }
+function cameBack(){
+  if(!integ.awayAt) return;
+  const ms = Date.now() - integ.awayAt;
+  integ.awayAt = 0; document.body.classList.remove("away");
+  if(!testOn() || ms < 1000) return;   // ignore a blink shorter than 1 second
+  integ.n++; integ.s += Math.round(ms / 1000);
+  ruleBreak("left");
+}
+function screenshotTried(){
+  integ.p++;
+  document.body.classList.add("away");
+  setTimeout(()=>{ if(!integ.awayAt) document.body.classList.remove("away"); }, 1500);
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("").catch(()=>{}); }catch(e){}
+  ruleBreak("screenshot");
+}
+/* Leaving the page or pressing the screenshot key: 2 warnings for the whole check,
+   then each time the section the student is doing ends (answers so far are kept). */
+function ruleBreak(kind){
+  integ.k++;
+  if(integ.k <= 2){
+    const title = kind === "screenshot" ? "Screenshots are not allowed" : "You left the test page";
+    const first = kind === "screenshot" ? "Please do not take screenshots during the check." : "Please stay on this page until you finish the section.";
+    const rest = integ.k === 1
+      ? " This is warning 1 of 2. After 2 warnings, each time you leave the page, the section you are doing will end."
+      : " This is your last warning. If you leave the page again, the section you are doing will end.";
+    notice(title, first + rest);
+    return;
+  }
+  integ.e++;
+  finishSection("rules");
+}
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) leftPage(); else cameBack(); });
+window.addEventListener("blur", leftPage);
+window.addEventListener("focus", cameBack);
 ["copy","cut","contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{
-  if(document.body.classList.contains("no-copy") && !(e.target.closest && e.target.closest("textarea,input[type=text]"))) e.preventDefault();
+  if(document.body.classList.contains("no-copy") && !inField(e)){ e.preventDefault(); if(ev==="copy" || ev==="cut") integ.c++; }
 }));
+document.addEventListener("keydown", e=>{
+  if(!testOn()) return;
+  const k = (e.key || "").toLowerCase();
+  if((e.ctrlKey || e.metaKey) && ["c","x","a","p","s","u"].includes(k) && !inField(e)){ e.preventDefault(); integ.c++; notice("Copying is not allowed", "Copying, saving and printing are not allowed during the check."); }
+  if(e.metaKey && e.shiftKey && ["3","4","5"].includes(k)) screenshotTried();
+});
+document.addEventListener("keyup", e=>{ if(testOn() && (e.key === "PrintScreen" || e.code === "PrintScreen")) screenshotTried(); });
+window.addEventListener("beforeprint", ()=>{ if(testOn()) integ.c++; });
 
 /* ---------- Welcome ---------- */
 function renderWelcome(){
@@ -326,19 +414,73 @@ function renderWelcome(){
       <div class="fact"><b>Free</b>Your result appears straight away</div>
       <div class="fact"><b>No pressure</b>It does not affect university admission</div>
     </div>
-    <h3>What you will do</h3>
+  </div>
+  <div class="card">
+    <h2>Before you start</h2>
+    <ol class="steps-list">
+      <li>Find a quiet place where you can work for about 50 minutes.</li>
+      <li>Use a phone, tablet or computer with a good internet connection. Make sure it is charged.</li>
+      <li>Have headphones ready, or turn up the volume. Section 5 has a short lecture to listen to.</li>
+      <li>Close other apps and tabs. Turn off notifications if you can.</li>
+      <li>Have your email address ready. We will send your result there.</li>
+    </ol>
+    <h2>How the check works</h2>
+    <ol class="steps-list">
+      <li>Fill in a short form about yourself. Your full name and email address are required.</li>
+      <li>Do the 7 sections one by one. Each section has its own timer at the top of the screen.</li>
+      <li>Read the instructions for the section, then press <b>Start section</b>. The timer starts when the questions appear.</li>
+      <li>Answer the questions, then press <b>Finish this section</b>. If the time runs out, your answers are saved automatically.</li>
+      <li>You can rest between sections, but not during a section.</li>
+      <li>At the end, you can do a short writing task (not scored). Then you will see your score, your band and your skill profile, and we will email you a copy.</li>
+    </ol>
+    <h3>The sections</h3>
     <ol class="plan small">
       ${SECTIONS.map(s=>`<li>${esc(s.title)} (${s.minutes} min)</li>`).join("")}
     </ol>
-    <p class="small muted">Each section has its own timer, and you can take a short break between sections. Section 5 has audio, so please use headphones or a speaker. You need an internet connection throughout. Do not use a dictionary or translator, so that your result shows your real level. Speaking skills are not tested here; they are developed in the course.</p>
-    <div class="btn-row"><button class="btn" id="go">Start</button></div>
+    <h3>Rules</h3>
+    <ul class="rules small">
+      <li>Questions are chosen at random, so each student gets a different set.</li>
+      <li>Stay on this page while a section is open. If you leave the page (for example, to open another tab or app) or press the screenshot key, you get a warning.</li>
+      <li>You get 2 warnings. After that, each time you leave the page, the section you are doing ends, and the questions you have not answered get no marks.</li>
+      <li>Copying and printing are blocked during the sections.</li>
+      <li>Do not use a dictionary, a translator or an AI tool. Your result should show your real level.</li>
+    </ul>
+    <p class="small muted">Speaking is not tested in this check. It is practised in the course.</p>
+    <label class="consent"><input type="checkbox" id="agree"><span>I have read the instructions, and I agree to follow the rules.</span></label>
+    <div class="btn-row"><button class="btn" id="go" disabled>Start the check</button></div>
   </div>`;
+  document.getElementById("agree").onchange = e => { document.getElementById("go").disabled = !e.target.checked; };
   document.getElementById("go").onclick = renderBackground;
   window.scrollTo(0,0);
 }
 
 /* ---------- About you ---------- */
 const DISTRICTS = ["Ampara","Anuradhapura","Badulla","Batticaloa","Colombo","Galle","Gampaha","Hambantota","Jaffna","Kalutara","Kandy","Kegalle","Kilinochchi","Kurunegala","Mannar","Matale","Matara","Monaragala","Mullaitivu","Nuwara Eliya","Polonnaruwa","Puttalam","Ratnapura","Trincomalee","Vavuniya","Outside Sri Lanka"];
+/* Name and email checks (the server also refuses temporary email services). */
+const FAKE_NAMES = ["test","testing","test test","abc","abcd","abc def","asdf","asdf asdf","qwerty","xyz","name","my name","full name","student","user","none","null","na","n a","nothing","unknown","hi","hello","aaa","aaa aaa","a b","x y","xx","xxx"];
+function nameProblem(n){
+  n = String(n || "").trim().replace(/\s+/g, " ");
+  if(!n) return "Please enter your full name.";
+  if(/[0-9@#$%^&*()_+=\[\]{};:"\\|<>\/?!~`]/.test(n)) return "Please enter your name using letters only.";
+  const words = n.split(/[\s.]+/).filter(w => /\p{L}/u.test(w));
+  const letters = (n.match(/\p{L}/gu) || []).length;
+  if(words.length < 2 || letters < 4) return "Please enter your full name: your first name and surname, or your initials and surname.";
+  const plain = n.toLowerCase().replace(/[.'-]/g, " ").replace(/\s+/g, " ").trim();
+  if(FAKE_NAMES.includes(plain) || /^(.)\1+$/u.test(plain.replace(/\s/g, ""))) return "Please enter your real full name.";
+  return "";
+}
+const BLOCKED_EMAIL_DOMAINS = ["mailinator.com","mailinator.net","mailinator2.com","guerrillamail.com","guerrillamail.net","guerrillamail.org","guerrillamail.biz","guerrillamail.de","guerrillamail.info","guerrillamailblock.com","sharklasers.com","grr.la","pokemail.net","spam4.me","10minutemail.com","10minutemail.net","10minutemail.co.uk","20minutemail.com","temp-mail.org","temp-mail.io","tempmail.com","tempmail.net","tempmail.dev","tempmailo.com","tempmailaddress.com","tempinbox.com","tempr.email","tempail.com","temporary-mail.net","yopmail.com","yopmail.net","yopmail.fr","trashmail.com","trashmail.net","trashmail.de","trashmail.me","getnada.com","nada.email","dispostable.com","maildrop.cc","mailnesia.com","mohmal.com","throwawaymail.com","fakeinbox.com","fakemail.net","emailfake.com","emailondeck.com","minuteinbox.com","moakt.com","spamgourmet.com","burnermail.io","mintemail.com","mytemp.email","inboxkitten.com","mailpoof.com","mailcatch.com","mailsac.com","crazymailing.com","discard.email","discardmail.com","dropmail.me","mail.tm","mail.gw","1secmail.com","1secmail.net","1secmail.org","tmpmail.org","tmpmail.net","harakirimail.com","spambox.us","byom.de","wegwerfmail.de","jetable.org","incognitomail.org","33mail.com","anonbox.net","mailexpire.com","mailmetrash.com","meltmail.com","deadaddress.com","getairmail.com","tempomail.fr","mailforspam.com","spamdecoy.net","owlymail.com","fexbox.org","mail7.io",
+  "example.com","example.org","example.net","test.com","test.lk","domain.com","abc.com","xyz.com","asdf.com","fake.com","noemail.com","none.com","email.test","localhost"];
+const EMAIL_TYPOS = {"gmai.com":"gmail.com","gmial.com":"gmail.com","gmal.com":"gmail.com","gamil.com":"gmail.com","gnail.com":"gmail.com","gmaill.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gmail.om":"gmail.com","gmail.lk":"gmail.com","gmailcom":"gmail.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","hotmai.com":"hotmail.com","hotmail.con":"hotmail.com","outlok.com":"outlook.com","outlook.con":"outlook.com"};
+function emailProblem(e){
+  e = String(e || "").trim();
+  if(!/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[A-Za-z]{2,}$/.test(e)) return "Please enter a valid email address, for example yourname@gmail.com.";
+  const at = e.lastIndexOf("@"), user = e.slice(0, at).toLowerCase(), dom = e.slice(at + 1).toLowerCase();
+  if(EMAIL_TYPOS[dom]) return `Please check your email address. Did you mean ${user}@${EMAIL_TYPOS[dom]}?`;
+  if(BLOCKED_EMAIL_DOMAINS.includes(dom)) return "Please use your own email address. Temporary or sample email addresses are not accepted.";
+  if((dom === "gmail.com" || dom === "googlemail.com") && !/^[a-z0-9]{6,30}$/.test(user.split("+")[0].replace(/\./g, ""))) return "This Gmail address does not look right. A Gmail address has 6 to 30 letters or numbers before @gmail.com.";
+  return "";
+}
 function opts(list){ return `<option value="">Choose…</option>` + list.map(v=>`<option>${esc(v)}</option>`).join(""); }
 function renderBackground(){
   app.innerHTML = `
@@ -357,11 +499,13 @@ function renderBackground(){
     <select id="bg-field">${opts(["Engineering","Science","Medicine or health sciences","IT or computing","Architecture or design","Other","Not sure yet"])}</select>
     <label class="field">How confident do you feel about studying in English? <span class="opt-note">(1 = not confident, 5 = very confident)</span></label>
     <div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="conf" value="${n}">${n}</label>`).join("")}</div>
-    <label class="field" for="bg-name">Your name <span class="opt-note">(optional)</span></label>
-    <input type="text" id="bg-name" autocomplete="name">
-    <label class="field" for="bg-email">Email address <span class="opt-note">(we will send your result here; we will not share your email)</span></label>
-    <input type="email" id="bg-email" autocomplete="email" inputmode="email" placeholder="name@example.com">
-    <div class="warn hidden" id="bg-email-warn">Please enter a valid email address so that we can send you your result.</div>
+    <label class="field" for="bg-name">Your full name <span class="opt-note">(first name and surname, or initials and surname)</span></label>
+    <input type="text" id="bg-name" autocomplete="name" maxlength="80">
+    <div class="warn hidden" id="bg-name-warn"></div>
+    <label class="field" for="bg-email">Your email address <span class="opt-note">(we will send your result here; we will not share your email)</span></label>
+    <input type="email" id="bg-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="yourname@gmail.com">
+    <p class="small muted" style="margin:6px 0 0">Use your own email address. Temporary email addresses are not accepted.</p>
+    <div class="warn hidden" id="bg-email-warn"></div>
     <label class="field" for="bg-contact">WhatsApp number <span class="opt-note">(optional, only if you would like us to contact you about the workshop and course)</span></label>
     <input type="text" id="bg-contact" autocomplete="tel" inputmode="tel">
     <label class="consent"><input type="checkbox" id="bg-consent"><span>I agree that the Department of Languages, University of Moratuwa may store my answers to improve this check and, if I gave contact details, contact me about the ACALISTEM workshop and course. My answers will not be shared outside the Department.</span></label>
@@ -375,9 +519,13 @@ function renderBackground(){
     const bg = { medium:g("bg-medium"), stream:g("bg-stream"), alYear:g("bg-year"), district:g("bg-district"),
                  field:g("bg-field"), confidence:conf, name:g("bg-name").trim(), contact:g("bg-contact").trim(), email:g("bg-email").trim() };
     if(!bg.medium||!bg.stream||!bg.alYear||!bg.district||!bg.field){ document.getElementById("bg-warn").classList.remove("hidden"); return; }
-    const badEmail = !bg.email || !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[A-Za-z]{2,}$/.test(bg.email);
-    document.getElementById("bg-email-warn").classList.toggle("hidden", !badEmail);
-    if(badEmail){ document.getElementById("bg-email").focus(); return; }
+    const nameMsg = nameProblem(bg.name), nameWarn = document.getElementById("bg-name-warn");
+    nameWarn.textContent = nameMsg; nameWarn.classList.toggle("hidden", !nameMsg);
+    if(nameMsg){ document.getElementById("bg-name").focus(); return; }
+    const emailMsg = emailProblem(bg.email), emailWarn = document.getElementById("bg-email-warn");
+    emailWarn.textContent = emailMsg; emailWarn.classList.toggle("hidden", !emailMsg);
+    if(emailMsg){ document.getElementById("bg-email").focus(); return; }
+    bg.name = bg.name.replace(/\s+/g, " ");
     state.background = bg; state.consent = document.getElementById("bg-consent").checked;
     beginSession();
   };
@@ -403,6 +551,7 @@ function renderSectionIntro(){
     <h2>${esc(s.title)}</h2>
     <p>${s.intro}</p>
     <p class="small muted">Tip: ${esc(s.tip)}</p>
+    ${s.optional ? "" : `<p class="small"><b>Remember:</b> stay on this page until you finish this section.${integ.k ? ` Warnings used: ${Math.min(integ.k, 2)} of 2.` : ""}</p>`}
     <div class="facts"><div class="fact"><b>${s.minutes} minutes</b>The timer starts when the questions appear</div></div>
     <div class="btn-row"><button class="btn" id="start-sec">Start section ${state.current+1}</button>${skip}</div>
   </div>`;
@@ -426,7 +575,7 @@ async function startSection(){
 function showSection(){
   const s = SECTIONS[state.current], c = state.content;
   guard(!s.optional);
-  state.remaining = s.minutes*60; state.sectionStart = Date.now();
+  state.remaining = s.minutes*60; state.sectionStart = Date.now(); state.sectionDone = false;
   document.getElementById("testbar").classList.remove("hidden");
   document.getElementById("tb-section").textContent = `Section ${state.current+1}: ${s.short}`;
   document.getElementById("tb-count").textContent = `${s.minutes} minutes`;
@@ -530,6 +679,8 @@ function wireInputs(){
   if(ta){ ta.value=state.writing; ta.oninput=()=>{ state.writing=ta.value; const n=(ta.value.trim().match(/\S+/g)||[]).length; document.getElementById("wc").textContent=`${n} words${n<80?" (aim for 80–120)":n>120?" (a little long: aim for 80–120)":""}`; }; }
 }
 function finishSection(timeUp){
+  if(state.sectionDone) return;
+  state.sectionDone = true;
   clearInterval(state.timerId);
   if("speechSynthesis" in window) speechSynthesis.cancel();
   const s=SECTIONS[state.current];
@@ -549,7 +700,8 @@ async function submitSection(s, timeUp){
   }catch(e){ problemCard(e, ()=>submitSection(s, timeUp)); return; }
   state.current++;
   if(timeUp){
-    app.innerHTML=`<div class="card"><h2>Time is up for this section</h2><p>Your answers have been saved. Take a short break if you need one.</p><div class="btn-row"><button class="btn" id="cont">Continue</button></div></div>`;
+    const ended = timeUp === "rules";
+    app.innerHTML=`<div class="card"><h2>${ended ? "This section has ended" : "Time is up for this section"}</h2><p>${ended ? "You left the test page (or pressed the screenshot key) after 2 warnings, so this section ended early. Your answers so far have been saved. From now on, each time you leave the page, the section you are doing will end." : "Your answers have been saved. Take a short break if you need one."}</p><div class="btn-row"><button class="btn" id="cont">Continue</button></div></div>`;
     document.getElementById("cont").onclick=renderSectionIntro; window.scrollTo(0,0);
   } else renderSectionIntro();
 }
@@ -557,7 +709,7 @@ async function finishCheck(){
   guard(false);
   waitCard("Calculating your result…");
   try{
-    state.result = await api({action:"finish", token:state.token, writing:state.writing});
+    state.result = await api({action:"finish", token:state.token, writing:state.writing, away:{n:integ.n, s:integ.s, p:integ.p, c:integ.c, e:integ.e}});
   }catch(e){ problemCard(e, finishCheck); return; }
   state.current = SECTIONS.length;
   renderResults();
@@ -612,8 +764,8 @@ function renderResults(){
   const ranked=scoredSections().filter(s=>r.sec[s.key].available).map(s=>({s,pct:r.sec[s.key].pct})).sort((a,b)=>a.pct-b.pct);
   const weakest=ranked.filter(x=>x.pct<70).slice(0,3);
   const steps=(weakest.length?weakest:ranked.slice(0,2)).map(x=>`<li><b>${esc(x.s.short)}:</b> ${esc(x.s.next)}</li>`).join("");
-  const nm=(state.background.name.split(/\s+/)[0]||"").replace(/[^\p{L}\p{M}'-]/gu,"");
-  const first=nm.length>=2?esc(nm.charAt(0).toUpperCase()+nm.slice(1))+", here":"Here";
+  const nm=(state.background.name.split(/[\s.]+/).map(t=>t.replace(/[^\p{L}\p{M}'-]/gu,"")).find(t=>t.length>=3)||"");
+  const first=nm?esc(nm.charAt(0).toUpperCase()+nm.slice(1))+", here":"Here";
   const words=(state.writing.trim().match(/\S+/g)||[]).length;
   const notTested=scoredSections().some(s=>!r.sec[s.key].available);
   const em=state.background.email;
@@ -633,6 +785,7 @@ function renderResults(){
     <div class="score-hero"><div class="score-big">${r.score}<small> / 100</small></div><div><span class="band-chip band-${band.id}">${esc(band.name)}</span></div></div>
     <p style="margin-top:12px">${esc(band.text)}</p>
     ${highScorerBox(band)}
+    ${integ.k ? `<p class="small rule-note">Note: you left the test page or pressed the screenshot key ${integ.k} ${integ.k === 1 ? "time" : "times"} during the check${integ.e ? `, so ${integ.e} ${integ.e === 1 ? "section was" : "sections were"} ended early` : ""}. Your score may be lower than your real level.</p>` : ""}
     ${mailNote}
   </div>
   <div class="card">
