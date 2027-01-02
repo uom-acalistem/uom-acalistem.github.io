@@ -176,33 +176,34 @@ const CONFIG = {
   WORKSHOP_TEXT: "Free Orientation Workshop: Saturday 23 January 2027, 9.00 a.m.–2.00 p.m., Engineering Faculty Auditorium, University of Moratuwa (limited seats; register by Wednesday 20 January)",
   COURSE_TEXT: "Free Session Zero (online): Saturday 30 January 2027, 7.30 p.m. · ACALISTEM Intake 3 classes begin Wednesday 3 February 2027 · Wednesdays and Saturdays, 7.30–9.00 p.m. on Zoom",
   CONTACT_TEXT: "Questions? Call 011 264 0497 or the ACALISTEM hotlines listed on the course page.",
-  VERSION: "Bank v4.0 (January 2027)",
-  BETA: true,   // Trial (beta) version. Set to false when the official check goes live on 1 January 2027.
+  VERSION: "Bank v5.0 (January 2027)",
+  BETA: false,   // Trial (beta) version. Set to false when the official check goes live on 1 January 2027.
   OFFICIAL_DATE_TEXT: "Friday 1 January 2027"
 };
 
 /* ============================================================
-   BANDS (score out of 100) - to be confirmed by the lecturer panel.
+   BANDS (score out of 100) - provisional until the lecturer panel confirms them.
+   University-Ready also needs every tested skill at 45% or more (checked on the server).
    The server decides each student's band; keep these ranges the
    same as the server's.
    ============================================================ */
 const BANDS = [
-  { min:0,  max:39,  id:1, name:"Foundation Builder",
+  { min:0, max:49, id:1, name:"Foundation Builder",
     short:"You can understand simple English. University English is still hard for you.",
-    text:"You can understand simple English. But university English is still difficult for you. For example, you may find it hard to read a science textbook, follow a lecture in English or write a report. Many students start at this level. With regular practice and the right help, you can improve quickly.",
+    text:"You can understand simple English. But university English is still difficult for you. For example, you may find it hard to read a science textbook, follow a lecture in English or write a report. Many students start at this level, especially students who studied in Sinhala or Tamil. With regular practice and the right help, you can improve quickly.",
     reco:"ACALISTEM is made for students at your level. First, come to the free Orientation Workshop on 23 January to see how the course works. Then join the course. In 20 weeks, University of Moratuwa lecturers will help you, step by step, to read, listen, write and speak better in English. You will also learn the words and grammar you need for university." },
-  { min:40, max:59,  id:2, name:"Developing",
-    short:"You understand the main ideas, but you miss some details.",
-    text:"You can understand the main ideas in a science text or a lecture in English. But you miss some details. The grammar and the rules for writing university reports are still new to you. With practice, you can move up to the next band before your university studies begin.",
+  { min:50, max:69, id:2, name:"Developing",
+    short:"You understand the main ideas, but you miss details and deeper meaning.",
+    text:"You can understand the main ideas in a science text or a lecture in English. But you miss some details, and questions that ask what the writer or lecturer means are hard for you. The grammar and the rules for writing university reports are still new to you. With practice, you can move up to the next band before your university studies begin.",
     reco:"ACALISTEM will help you read and listen with more confidence. You will learn to use academic words and grammar correctly. You will also learn to explain graphs, tables and processes in clear English before your first semester begins." },
-  { min:60, max:74,  id:3, name:"Nearly Ready",
-    short:"You can do many university tasks. A few skills need more work.",
-    text:"You understand most science and technology English well, and you can follow most texts and lectures. But a few skills still need more work. Your skill profile below shows which skills these are.",
+  { min:70, max:84, id:3, name:"Nearly Ready",
+    short:"You can do many university tasks. Some university-level skills need more work.",
+    text:"You understand most science and technology English well. But some university-level tasks are still hard for you. Examples are reading between the lines, following a lecture that you hear only once, and describing data exactly. Your skill profile below shows which skills need more work.",
     reco:"ACALISTEM will help you with the skills you will use most at university: summarising, writing ideas in your own words (paraphrasing), writing lab reports, showing where your information comes from (referencing) and giving presentations. This will help you go from 'nearly ready' to fully ready." },
-  { min:75, max:100, id:4, name:"University-Ready",
-    short:"You can handle most university English: textbooks, lectures and reports.",
-    text:"You handle science and technology English well, and you can understand most texts and lectures. At university you will also need to follow long lectures, write lab and project reports and give presentations, all in English.",
-    reco:"You already have strong skills. ACALISTEM's advanced lessons on academic writing, presentations, research skills and using AI tools for learning will help you do even better in your first year. Start with the free Orientation Workshop on 23 January. Workshop participants can be considered for entry-level scholarships." }
+  { min:85, max:100, id:4, name:"University-Ready",
+    short:"You can handle university-level English in textbooks, lectures and data.",
+    text:"You handle university-level science and technology English well. You can read a difficult text, follow a lecture that you hear once and describe data accurately. At university you will also need to write lab and project reports and give presentations in English. This check does not test those skills.",
+    reco:"You already have strong skills, so you may not need every part of the course. ACALISTEM's lessons on report writing, presentations, research skills and using AI tools for learning can still help you do even better in your first year. Start with the free Orientation Workshop on 23 January. Workshop participants can be considered for entry-level scholarships." }
 ];
 
 /* ============================================================
@@ -213,32 +214,46 @@ const BANDS = [
    ============================================================ */
 const SECTIONS = [
   { key:"V", title:"Academic and technical vocabulary", short:"Vocabulary", minutes:5, type:"mcq",
-    intro:"Choose the meaning that best matches the word in bold, as it is used in the sentence.",
-    tip:"Use the science context to work out the meaning.",
+    intro:"Choose the best answer. Some questions ask for the meaning of the word in <b>bold</b>. Others ask for the word that best completes the sentence.",
+    tip:"Read the whole sentence first. Several answers may look possible, but only one is correct in academic English.",
+    uni:"In first year, you will meet new academic and technical words in every lecture and textbook chapter.",
+    course:"Core Language Skills (reading, and learning technical words)",
     next:"Learn about ten new words every week. Choose them from the Academic Word List (a list of words that are common in university texts) and from your own subject. Write one science sentence with each new word." },
-  { key:"G", title:"Grammar for academic writing", short:"Academic grammar", minutes:4, type:"mcq",
-    intro:"Choose the option that is grammatically correct and appropriate for academic writing.",
-    tip:"Think about the formal grammar used in reports: passives, agreement, hedging and relative clauses.",
+  { key:"G", title:"Grammar for academic writing", short:"Academic grammar", minutes:5, type:"mcq",
+    intro:"Choose the option that is grammatically correct and appropriate for academic writing. In some questions, all the options are grammatical, but only one gives the correct meaning.",
+    tip:"Read every option to the end before you choose.",
+    uni:"In first year, you will write reports and exam answers in which a grammar mistake can change your meaning.",
+    course:"Grammar for Academic Contexts",
     next:"Read real lab reports and notice their grammar. For example, writers often use the passive ('The sample was heated') and careful words such as 'may' and 'suggests'. Try to use these in your own sentences." },
   { key:"S", title:"Speed reading: find the extra word", short:"Reading speed", minutes:4, type:"edit",
     intro:"Each line of this text has <b>one extra word</b> that should not be there. Tap or click the extra word in each line. Work quickly: this section measures reading speed.",
     tip:"Read for meaning. The extra word makes the sentence wrong.",
+    uni:"In first year, you will have a lot to read in English every week, so your reading speed matters.",
+    course:"Core Language Skills (reading science and technology texts)",
     next:"Read a short science article in English every day and time yourself. Try to read a little faster each week, but make sure you still understand the main points." },
-  { key:"R", title:"Reading a STEM text", short:"Reading comprehension", minutes:9, type:"mcq",
-    intro:"Read the text, then answer the questions. You can scroll back to the text at any time.",
-    tip:"Find the part of the text each question refers to before you choose.",
+  { key:"R", title:"Reading a STEM text", short:"Reading comprehension", minutes:10, type:"mcq",
+    intro:"Read the text, then answer the questions. You can scroll back to the text at any time. Many questions ask what the writer <b>means</b>, not only what the text says.",
+    tip:"Find the part of the text each question refers to. Then read the sentences before and after it.",
+    uni:"In first year, textbooks and articles do not say everything directly. You must work out what the writer means.",
+    course:"Core Language Skills (reading science and technology texts)",
     next:"After you read a science paragraph, write its main idea in one sentence. Then check how the other sentences support that idea. Also notice careful words such as 'may' and 'some studies suggest'." },
-  { key:"L", title:"Listening to a mini-lecture", short:"Lecture listening", minutes:6, type:"listen",
-    intro:"You will hear a short engineering lecture (about 90 seconds). You can play it <b>twice</b>. Read the questions first, then answer while or after you listen. Please use headphones or turn the volume up.",
-    tip:"Listen for signposts such as 'first', 'second', 'for example' and 'so'.",
+  { key:"L", title:"Listening to a mini-lecture", short:"Lecture listening", minutes:8, type:"listen",
+    intro:"You will hear a short university lecture (about 3 minutes). You can play it <b>only once</b>, as in a real lecture. Read the questions <b>before</b> you press Play, and take notes on paper while you listen. Please use headphones or turn the volume up.",
+    tip:"Listen for signposts such as 'let me start with', 'for example', 'importantly' and 'one last point'.",
+    uni:"In first year, lecturers say things only once, and you must take notes while you listen.",
+    course:"Core Language Skills (understanding lectures and discussions)",
     next:"Watch short science lectures in English with the subtitles off. Write down the main points, and words such as 'first', 'next' and 'so' that tell you what is coming. Then watch again with the subtitles on and check." },
-  { key:"D", title:"Graphs, tables and process flows", short:"Graphs, data and processes", minutes:7, type:"mcq",
-    intro:"Study the graph, the table and the flow chart, then choose the answer that describes them accurately. The data are for practice only.",
-    tip:"Check labels, units and arrows carefully before you answer.",
+  { key:"D", title:"Graphs, tables and process flows", short:"Graphs, data and processes", minutes:8, type:"mcq",
+    intro:"Study the graph, the table and the flow chart, then choose the answer that describes them accurately. Some questions need two steps, such as comparing two changes. The data are for practice only.",
+    tip:"Check labels, units and arrows carefully. Work out the numbers before you look at the options.",
+    uni:"In first year, lab reports and assignments ask you to describe graphs, tables and processes exactly.",
+    course:"Technical & Scientific Communication (describing processes and graphs)",
     next:"Practise describing graphs, tables and flow charts in English. Use phrases such as 'rose sharply', 'fell by one third', 'reached its highest point in October' and 'is sent back to'." },
-  { key:"W", title:"Academic writing conventions", short:"Academic writing conventions", minutes:5, type:"mcq",
-    intro:"These questions test how academic and scientific texts are written: paraphrasing, report structure, citation, cohesion and style.",
-    tip:"Think about what a university lecturer would expect in a report.",
+  { key:"W", title:"Academic writing conventions", short:"Academic writing conventions", minutes:6, type:"mcq",
+    intro:"These questions test how academic and scientific texts are written: paraphrasing, report structure, reporting sources, careful claims, paragraph order and accurate description of data.",
+    tip:"Think about what a university lecturer would expect in a report. Be careful with words such as 'prove', 'always' and 'all'.",
+    uni:"In first year, you must write in your own words, show where your ideas come from and make careful claims.",
+    course:"Technical & Scientific Communication (summaries, reports and references)",
     next:"Practise writing short science passages in your own words (paraphrasing), and always say where the idea came from (citation). Also learn what goes in each part of a report: Introduction, Methods, Results and Discussion." },
   { key:"X", title:"Writing task (optional, not scored)", short:"Writing", minutes:8, type:"write", optional:true,
     intro:"Look at Figure 1 again. In <b>80–120 words</b>, describe the main trends in rainfall at the two stations and compare them. This task is not included in your score, but it helps you see how well you can explain data in writing.",
@@ -302,7 +317,7 @@ function betaNotice(where){
 function highScorerBox(band){
   if(!band || band.id!==4) return "";
   return `<div class="hs-box">
-      <h3>Don't stop here: join the free workshop</h3>
+      <h3>Well done: join the free workshop</h3>
       <p>You did well. Come to the free Orientation Workshop on Saturday 23 January at the University of Moratuwa. Workshop participants can be considered for ACALISTEM's entry-level scholarships.</p>
       <div class="btn-row"><a class="btn" href="${CONFIG.WORKSHOP_URL}" target="_blank" rel="noopener">Register for the free workshop</a></div>
       <p class="small" style="margin:8px 0 0">Register by Wednesday 20 January. Seats are limited.</p>
@@ -419,6 +434,7 @@ function renderWelcome(){
     <h2>Before you start</h2>
     <ol class="steps-list">
       <li>Find a quiet place where you can work for about 50 minutes.</li>
+      <li>Keep a pen and paper ready. You will hear the lecture <b>only once</b>, so you will need to take notes.</li>
       <li>Use a phone, tablet or computer with a good internet connection. Make sure it is charged.</li>
       <li>Have headphones ready, or turn up the volume. Section 5 has a short lecture to listen to.</li>
       <li>Close other apps and tabs. Turn off notifications if you can.</li>
@@ -632,7 +648,7 @@ function renderListen(s,c){
     return `<div class="warn">Audio is not available on this device, so this section will be skipped and will not count towards your score. Press "Finish this section" to continue.</div>`;
   }
   const audio = CONFIG.LECTURE_AUDIO_URL ? `<audio id="lec-audio" src="${CONFIG.LECTURE_AUDIO_URL}" preload="auto"></audio>` : "";
-  return `${audio}<div class="player"><button class="btn" id="play">▶ Play the lecture</button><span class="small" id="play-status">You can play it twice.</span></div>
+  return `${audio}<div class="player"><button class="btn" id="play">▶ Play the lecture</button><span class="small" id="play-status">You can play it once only. Read the questions first.</span></div>
     <p class="small muted">If you cannot hear anything, check your volume. If audio does not work on your device, press "Finish this section"; it will not count against you.</p>
     <label class="consent small" style="margin-top:4px"><input type="checkbox" id="no-audio"><span>I could not hear the audio on this device.</span></label>
     ${(c.items||[]).map((it,i)=>mcqBlock(c.key,it,i)).join("")}`;
@@ -640,9 +656,9 @@ function renderListen(s,c){
 function playLecture(){
   const c = state.content;
   const st = document.getElementById("play-status"), btn = document.getElementById("play");
-  if(state.plays>=2) return;
-  state.plays++; btn.disabled = true; st.textContent = `Playing (${state.plays} of 2)…`;
-  const done = ()=>{ btn.disabled = state.plays>=2; st.textContent = state.plays>=2 ? "You have played the lecture twice." : "You can play it once more."; };
+  if(state.plays>=1) return;
+  state.plays++; btn.disabled = true; st.textContent = "Playing… Listen carefully and take notes.";
+  const done = ()=>{ btn.disabled = true; st.textContent = "The lecture has finished. It cannot be played again."; };
   if(CONFIG.LECTURE_AUDIO_URL){
     const a=document.getElementById("lec-audio"); a.currentTime=0; a.onended=done; a.play().catch(done); return;
   }
@@ -733,11 +749,12 @@ function graphSVG(){
   return g+`</svg><figcaption>Figure 1. Average monthly rainfall at two weather stations (practice data). Gridlines are every 50 mm.</figcaption></figure>`;
 }
 function tableHTML(){
-  return `<figure><table class="data"><thead><tr><th>Concrete mix</th><th>Water–cement ratio</th><th>Strength after 28 days (MPa)</th><th>Cost per m³ (Rs.)</th></tr></thead>
-  <tbody><tr><td>Mix P</td><td class="num">0.40</td><td class="num">42</td><td class="num">24,000</td></tr>
-  <tr><td>Mix Q</td><td class="num">0.50</td><td class="num">35</td><td class="num">21,000</td></tr>
-  <tr><td>Mix R</td><td class="num">0.60</td><td class="num">28</td><td class="num">19,500</td></tr></tbody></table>
-  <figcaption>Table 1. Test results for three concrete mixes (practice data).</figcaption></figure>`;
+  return `<figure><table class="data"><thead><tr><th>Treatment</th><th>Nitrogen added (g per plant)</th><th>Mean plant height (cm)</th><th>Mean fruit yield (kg per plant)</th><th>Cost of nitrogen (Rs. per 100 plants)</th></tr></thead>
+  <tbody><tr><td>Treatment 1</td><td class="num">0</td><td class="num">42</td><td class="num">1.2</td><td class="num">0</td></tr>
+  <tr><td>Treatment 2</td><td class="num">5</td><td class="num">56</td><td class="num">2.1</td><td class="num">900</td></tr>
+  <tr><td>Treatment 3</td><td class="num">10</td><td class="num">63</td><td class="num">2.4</td><td class="num">1,800</td></tr>
+  <tr><td>Treatment 4</td><td class="num">15</td><td class="num">64</td><td class="num">2.3</td><td class="num">2,700</td></tr></tbody></table>
+  <figcaption>Table 1. Results of a fertiliser trial on tomato plants (practice data).</figcaption></figure>`;
 }
 function flowSVG(){
   const W=380, bw=256, bh=44, cx=168;
@@ -763,7 +780,7 @@ function renderResults(){
   const r=state.result, band=BANDS.find(b=>b.id===r.band);
   const ranked=scoredSections().filter(s=>r.sec[s.key].available).map(s=>({s,pct:r.sec[s.key].pct})).sort((a,b)=>a.pct-b.pct);
   const weakest=ranked.filter(x=>x.pct<70).slice(0,3);
-  const steps=(weakest.length?weakest:ranked.slice(0,2)).map(x=>`<li><b>${esc(x.s.short)}:</b> ${esc(x.s.next)}</li>`).join("");
+  const steps=(weakest.length?weakest:ranked.slice(0,2)).map(x=>`<li><b>${esc(x.s.short)}:</b> ${esc(x.s.uni)} ${esc(x.s.next)}<br><span class="small"><b>In ACALISTEM:</b> ${esc(x.s.course)}</span></li>`).join("");
   const nm=(state.background.name.split(/[\s.]+/).map(t=>t.replace(/[^\p{L}\p{M}'-]/gu,"")).find(t=>t.length>=3)||"");
   const first=nm?esc(nm.charAt(0).toUpperCase()+nm.slice(1))+", here":"Here";
   const words=(state.writing.trim().match(/\S+/g)||[]).length;
@@ -791,7 +808,8 @@ function renderResults(){
   <div class="card">
     <h2>What your score means</h2>
     <p>Your score is out of 100. It shows how many questions you answered correctly in the timed sections of the check. The writing task is not part of your score.</p>
-    <p>Scores are put into four bands. Your band is marked below.</p>
+    <p>The questions are at the level of first-year university study in English. Many students who have just finished their A/Levels find some of them difficult. That is normal, and it shows you what to work on before university starts.</p>
+    <p>Scores are put into four bands. Your band is marked below. For the University-Ready band, you need a score of 85 or more, and no skill marked "Work on this first".</p>
     <div class="ladder">${bandScale(band.id)}</div>
     <p class="small muted" style="margin:0">Your band is only a guide. It is not a final mark. With practice, your English can improve quickly.</p>
   </div>
